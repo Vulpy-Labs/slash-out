@@ -49,9 +49,18 @@ class GunCollisionHandler implements ICollisionSystemHandler {
     }
   }
 
-  handleEnvironmentCollision({ affected }: EnvironmentCollisionHandleProp): void {
+  handleEnvironmentCollision({ affected, normal }: EnvironmentCollisionHandleProp): void {
     if (!this.isValidGun(affected)) return;
     if (affected.state.current !== GUN_STATE.IN_FLIGHT) return;
+
+    if (normal) {
+      const { moveX, moveY } = affected.movement.intent;
+      const isHorizontalShot = moveX !== 0 && moveY === 0;
+      const isVerticalShot = moveY !== 0 && moveX === 0;
+
+      if (isHorizontalShot && Math.abs(normal.x) < 0.5) return;
+      if (isVerticalShot && Math.abs(normal.y) < 0.5) return;
+    }
 
     this.deactivateBullet({ bullet: affected });
   }

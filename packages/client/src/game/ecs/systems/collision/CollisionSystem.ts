@@ -30,7 +30,11 @@ class CollisionSystem {
 
   createMatterListeners({ scene, entities }: CollisionSystemCreateProp): void {
     const handleCollision = (event: {
-      pairs: Array<{ bodyA: MatterJS.BodyType; bodyB: MatterJS.BodyType }>;
+      pairs: Array<{
+        bodyA: MatterJS.BodyType;
+        bodyB: MatterJS.BodyType;
+        collision?: { normal?: { x: number; y: number } };
+      }>;
     }) => {
       event.pairs.forEach(pair => {
         const { bodyA, bodyB } = pair;
@@ -41,16 +45,18 @@ class CollisionSystem {
         if (!entityA && !entityB) return;
 
         if (entityA && !entityB) {
-          this.handlers
-            .get(entityA.entityType)
-            ?.handleEnvironmentCollision?.({ affected: entityA });
+          this.handlers.get(entityA.entityType)?.handleEnvironmentCollision?.({
+            affected: entityA,
+            normal: pair.collision?.normal,
+          });
           return;
         }
 
         if (entityB && !entityA) {
-          this.handlers
-            .get(entityB.entityType)
-            ?.handleEnvironmentCollision?.({ affected: entityB });
+          this.handlers.get(entityB.entityType)?.handleEnvironmentCollision?.({
+            affected: entityB,
+            normal: pair.collision?.normal,
+          });
           return;
         }
 

@@ -9,6 +9,7 @@ type CollisionHandleProp = {
 
 type EnvironmentCollisionHandleProp = {
   affected: GlobalEntity;
+  normal?: { x: number; y: number };
 };
 
 interface ICollisionSystemHandler {
