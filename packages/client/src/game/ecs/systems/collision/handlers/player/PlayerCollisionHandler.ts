@@ -9,10 +9,18 @@ import { GlobalEntity } from '@/ecs/entities';
 import { CollisionHandleProp, ICollisionSystemHandler } from '../types.i';
 
 class PlayerCollisionHandler implements ICollisionSystemHandler {
-  handle({ affected, collider }: CollisionHandleProp): void {
+  handle({ affected, collider, colliderState }: CollisionHandleProp): void {
     if (!this.isValidPlayer({ entity: affected })) return;
-    if (!this.isActiveWeaponFromEnemy({ player: affected, weapon: collider })) return;
-    if (!affected.state || affected.state.current === CHARACTER_STATE.DEAD) return;
+    if (!this.isActiveWeaponFromEnemy({ player: affected, weapon: collider, colliderState })) {
+      return;
+    }
+    if (
+      !affected.state ||
+      affected.state.current === CHARACTER_STATE.DEAD ||
+      affected.state.current === CHARACTER_STATE.DEAD_NO_HEAD
+    ) {
+      return;
+    }
 
     affected.state.current = CHARACTER_STATE.DEAD;
     affected.state.ticker = CHARACTER_COMBAT.DEATH.DURATION_TICKS;
@@ -21,17 +29,20 @@ class PlayerCollisionHandler implements ICollisionSystemHandler {
   private isActiveWeaponFromEnemy({
     player,
     weapon,
+    colliderState,
   }: {
     player: GlobalEntity;
     weapon: GlobalEntity;
+    colliderState?: string;
   }): boolean {
+    const resolvedState = colliderState ?? weapon.state?.current;
     const isEnemyWeapon = weapon.ownerEntityId !== player.entityId;
 
     const isActiveSword =
-      weapon.entityType === ENTITY_TYPES.SWORD && weapon.state?.current === SWORD_STATE.SLASHING;
+      weapon.entityType === ENTITY_TYPES.SWORD && resolvedState === SWORD_STATE.SLASHING;
 
     const isActiveBullet =
-      weapon.entityType === ENTITY_TYPES.GUN && weapon.state?.current === GUN_STATE.IN_FLIGHT;
+      weapon.entityType === ENTITY_TYPES.GUN && resolvedState === GUN_STATE.IN_FLIGHT;
 
     return (isEnemyWeapon && isActiveSword) || isActiveBullet;
   }
