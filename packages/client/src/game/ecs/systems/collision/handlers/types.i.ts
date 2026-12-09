@@ -7,8 +7,13 @@ type CollisionHandleProp = {
   entities: GlobalEntityMap;
 };
 
+type EnvironmentCollisionHandleProp = {
+  affected: GlobalEntity;
+};
+
 interface ICollisionSystemHandler {
   handle({ affected, collider, entities }: CollisionHandleProp): void;
+  handleEnvironmentCollision?({ affected }: EnvironmentCollisionHandleProp): void;
 }
 
-export type { CollisionHandleProp, ICollisionSystemHandler };
+export type { CollisionHandleProp, EnvironmentCollisionHandleProp, ICollisionSystemHandler };

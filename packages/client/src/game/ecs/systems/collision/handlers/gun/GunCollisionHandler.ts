@@ -1,6 +1,10 @@
-import { CHARACTER_STATE, ENTITY_TYPES, GUN_STATE, SWORD_STATE } from '@/config/constants';
+import { BULLET, CHARACTER_STATE, ENTITY_TYPES, GUN_STATE, SWORD_STATE } from '@/config/constants';
 import { GlobalEntity } from '@/ecs/entities';
-import { CollisionHandleProp, ICollisionSystemHandler } from '../types.i';
+import {
+  CollisionHandleProp,
+  EnvironmentCollisionHandleProp,
+  ICollisionSystemHandler,
+} from '../types.i';
 import {
   GunCollisionDeactivateProp,
   GunCollisionDeflectProp,
@@ -32,9 +36,24 @@ class GunCollisionHandler implements ICollisionSystemHandler {
       return;
     }
 
-    if (this.isBulletClash({ affected, collider }) || this.isPlayer({ collider })) {
+    if (this.isBulletClash({ affected, collider })) {
+      this.deactivateBullet({ bullet: affected });
+      if (this.isValidGun(collider)) {
+        this.deactivateBullet({ bullet: collider });
+      }
+      return;
+    }
+
+    if (this.isPlayer({ collider })) {
       this.deactivateBullet({ bullet: affected });
     }
+  }
+
+  handleEnvironmentCollision({ affected }: EnvironmentCollisionHandleProp): void {
+    if (!this.isValidGun(affected)) return;
+    if (affected.state.current !== GUN_STATE.IN_FLIGHT) return;
+
+    this.deactivateBullet({ bullet: affected });
   }
 
   private deflectBullet({ bullet, owner }: GunCollisionDeflectProp): void {
@@ -50,8 +69,12 @@ class GunCollisionHandler implements ICollisionSystemHandler {
       bullet.animation.flipX = this.deflectDirection.flipX;
     }
 
-    const vx = this.deflectDirection.moveX * bullet.movement.speed;
-    const vy = this.deflectDirection.moveY * bullet.movement.speed;
+    const vx = this.deflectDirection.moveX * BULLET.ATTACK.VELOCITY;
+    const vy = this.deflectDirection.moveY * BULLET.ATTACK.VELOCITY;
+    if (bullet.velocity) {
+      bullet.velocity.vx = vx;
+      bullet.velocity.vy = vy;
+    }
     bullet.sprite.setVelocity(vx, vy);
   }
 

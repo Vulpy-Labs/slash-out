@@ -38,6 +38,22 @@ class CollisionSystem {
         const entityA = bodyA.label ? entities.get(bodyA.label) : undefined;
         const entityB = bodyB.label ? entities.get(bodyB.label) : undefined;
 
+        if (!entityA && !entityB) return;
+
+        if (entityA && !entityB) {
+          this.handlers
+            .get(entityA.entityType)
+            ?.handleEnvironmentCollision?.({ affected: entityA });
+          return;
+        }
+
+        if (entityB && !entityA) {
+          this.handlers
+            .get(entityB.entityType)
+            ?.handleEnvironmentCollision?.({ affected: entityB });
+          return;
+        }
+
         if (!entityA || !entityB) return;
 
         this.handlers.get(entityA.entityType)?.handle({
