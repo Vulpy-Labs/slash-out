@@ -98,16 +98,16 @@ class GunCollisionHandler implements ICollisionSystemHandler {
     if (isAttackingUp) {
       this.deflectDirection.moveX = 0;
       this.deflectDirection.moveY = -1;
-      this.deflectDirection.angle = isFlipped ? 90 : -90;
-      this.deflectDirection.flipX = isFlipped;
+      this.deflectDirection.angle = -90;
+      this.deflectDirection.flipX = false;
       return;
     }
 
     if (isAttackingDown) {
       this.deflectDirection.moveX = 0;
       this.deflectDirection.moveY = 1;
-      this.deflectDirection.angle = isFlipped ? -90 : 90;
-      this.deflectDirection.flipX = isFlipped;
+      this.deflectDirection.angle = 90;
+      this.deflectDirection.flipX = false;
       return;
     }
 
