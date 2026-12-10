@@ -4,5 +4,6 @@ export * from './movement';
 export * from './velocity';
 export * from './animation';
 export * from './state';
+export * from './life';
 export * from './weapon';
 export * from './collision';
