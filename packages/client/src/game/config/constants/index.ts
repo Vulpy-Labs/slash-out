@@ -9,3 +9,4 @@ export * from './dimensions';
 export * from './state';
 export * from './entity-types';
 export * from './weapon';
+export * from './life';
