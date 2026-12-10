@@ -30,7 +30,11 @@ class EntityManager {
   createPlayers(spawnPoints?: { x: number; y: number }[]) {
     this.matchConfig.players.characters.forEach((character, index) => {
       const spawnPoint = spawnPoints?.[index];
-      this.playerBuilder.build({ character, spawnPoint });
+      this.playerBuilder.build({
+        character,
+        spawnPoint,
+        initialLives: this.matchConfig.initialLives,
+      });
     });
 
     this.players.forEach(player => {

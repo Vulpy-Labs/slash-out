@@ -6,6 +6,7 @@ type MatchConfigPlayers = {
 
 interface MatchConfig {
   mapName: string;
+  initialLives?: number;
   players: MatchConfigPlayers;
 }
 

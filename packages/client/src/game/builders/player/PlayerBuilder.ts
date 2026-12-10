@@ -8,6 +8,7 @@ import {
 import {
   defaultInput,
   defaultKeymap,
+  defaultLife,
   defaultMovement,
   defaultPlayerAnimation,
   defaultState,
@@ -44,8 +45,8 @@ class PlayerBuilder {
     this.loadCharacterSprites({ character });
   }
 
-  build({ character, spawnPoint }: PlayerBuilderPayloadProp) {
-    this.createPlayer({ character, spawnPoint });
+  build({ character, spawnPoint, initialLives }: PlayerBuilderPayloadProp) {
+    this.createPlayer({ character, spawnPoint, initialLives });
   }
 
   private loadCharacterSprites({ character }: PlayerBuilderPayloadProp) {
@@ -75,7 +76,7 @@ class PlayerBuilder {
     });
   }
 
-  private createPlayer({ character, spawnPoint }: PlayerBuilderPayloadProp) {
+  private createPlayer({ character, spawnPoint, initialLives }: PlayerBuilderPayloadProp) {
     const playerSprite = this.createPlayerSprite({
       character,
       spawnPoint,
@@ -84,6 +85,7 @@ class PlayerBuilder {
     const playerEntity = this.mountPlayerEntity({
       character,
       sprite: playerSprite,
+      initialLives,
     });
 
     this.onEntityCreated(playerEntity);
@@ -101,7 +103,11 @@ class PlayerBuilder {
     return sprite;
   }
 
-  private mountPlayerEntity({ character, sprite }: MountPlayerEntityProp): PlayerEntity {
+  private mountPlayerEntity({
+    character,
+    sprite,
+    initialLives,
+  }: MountPlayerEntityProp): PlayerEntity {
     return {
       entityId: '', // This will be set by the EntityManager when registering the entity
       entityType: ENTITY_TYPES.PLAYER,
@@ -112,6 +118,7 @@ class PlayerBuilder {
       },
       input: defaultInput(),
       state: defaultState(),
+      life: defaultLife({ initialLives }),
       animation: defaultPlayerAnimation({ character }),
       movement: defaultMovement({ entityType: ENTITY_TYPES.PLAYER }),
       keymap: defaultKeymap({ player: character.playerRef }),
