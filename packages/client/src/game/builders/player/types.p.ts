@@ -11,6 +11,7 @@ type PlayerBuilderProp = {
 type PlayerBuilderPayloadProp = {
   character: MatchConfigCharacter;
   spawnPoint?: { x: number; y: number };
+  initialLives?: number;
 };
 
 type CreatePlayerSpriteProp = {
@@ -23,6 +24,7 @@ type CreatePlayerSpriteProp = {
 type MountPlayerEntityProp = {
   character: MatchConfigCharacter;
   sprite: Phaser.Physics.Matter.Sprite;
+  initialLives?: number;
 };
 
 export type {

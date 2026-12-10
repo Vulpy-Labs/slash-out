@@ -1,3 +1,4 @@
+import { LIFE } from '@/config/constants';
 import { MatchConfig } from '@/ecs/components';
 import { Scene } from 'phaser';
 
@@ -37,6 +38,7 @@ export class Preloader extends Scene {
     //  Move to the MainMenu. You could also swap this for a Scene Transition, such as a camera fade.
     const matchConfig: MatchConfig = {
       mapName: 'canyon',
+      initialLives: LIFE.DEFAULT_INITIAL,
       players: {
         characters: [
           { playerRef: '01', name: 'otomo', skin: 'v1' },

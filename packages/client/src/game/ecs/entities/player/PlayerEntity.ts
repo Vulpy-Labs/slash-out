@@ -3,6 +3,7 @@ import {
   CharacterComponent,
   InputComponent,
   KeymapComponent,
+  LifeComponent,
   MovementComponent,
   StateComponent,
 } from '@/ecs/components';
@@ -15,6 +16,7 @@ interface PlayerEntity extends BaseEntity {
   character: CharacterComponent;
   animation: AnimationComponent;
   state: StateComponent;
+  life: LifeComponent;
   sprite: Phaser.Physics.Matter.Sprite;
 }
 
