@@ -3,4 +3,9 @@ type DefaultLifeProp = {
   maxLives?: number;
 };
 
-export type { DefaultLifeProp };
+type NormalizeCountProp = {
+  value: number | undefined;
+  fallback: number;
+};
+
+export type { DefaultLifeProp, NormalizeCountProp };

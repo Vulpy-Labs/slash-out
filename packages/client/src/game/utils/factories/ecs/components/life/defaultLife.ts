@@ -1,8 +1,8 @@
 import { LIFE } from '@/config/constants';
 import { LifeComponent } from '@/ecs/components';
-import { DefaultLifeProp } from './types.p';
+import { DefaultLifeProp, NormalizeCountProp } from './types.p';
 
-const normalizeCount = (value: number | undefined, fallback: number): number => {
+const normalizeCount = ({ value, fallback }: NormalizeCountProp): number => {
   if (typeof value !== 'number' || !Number.isFinite(value)) {
     return fallback;
   }
@@ -11,8 +11,8 @@ const normalizeCount = (value: number | undefined, fallback: number): number => 
 };
 
 const defaultLife = ({ initialLives, maxLives }: DefaultLifeProp = {}): LifeComponent => {
-  const normalizedMax = Math.max(LIFE.MIN, normalizeCount(maxLives, LIFE.MAX));
-  const rawInitial = normalizeCount(initialLives, LIFE.DEFAULT_INITIAL);
+  const normalizedMax = Math.max(LIFE.MIN, normalizeCount({ value: maxLives, fallback: LIFE.MAX }));
+  const rawInitial = normalizeCount({ value: initialLives, fallback: LIFE.DEFAULT_INITIAL });
   const initial = Math.min(normalizedMax, Math.max(LIFE.MIN, rawInitial));
 
   return {
