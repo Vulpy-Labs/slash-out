@@ -1,5 +1,6 @@
 import {
   CHARACTERS_SPRITES_MODEL,
+  COLLISION_CATEGORY,
   DEPTH,
   ENTITY_TYPES,
   PLAYER_DIMENSIONS,
@@ -99,6 +100,7 @@ class PlayerBuilder {
 
     sprite.setFixedRotation();
     sprite.setDepth(DEPTH.ENTITIES);
+    sprite.setCollidesWith(COLLISION_CATEGORY.WORLD);
 
     return sprite;
   }

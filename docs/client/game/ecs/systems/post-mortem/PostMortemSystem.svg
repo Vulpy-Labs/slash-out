@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -220 1820 770" width="1820" height="770">
-<rect x="-40" y="-220" width="1820" height="770" fill="#ffffff" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-42 -220 1832 770" width="1832" height="770">
+<rect x="-42" y="-220" width="1832" height="770" fill="#ffffff" />
 <rect x="0" y="-115" width="54" height="45" rx="12" ry="12" fill="#e9ecef" stroke="#1e1e1e" stroke-width="2" />
 <rect x="180" y="-115" width="54" height="45" rx="12" ry="12" fill="#ffec99" stroke="#1e1e1e" stroke-width="2" />
 <rect x="480" y="-115" width="54" height="45" rx="12" ry="12" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2" />
@@ -7,34 +7,31 @@
 <rect x="950" y="-115" width="54" height="45" rx="12" ry="12" fill="#eebefa" stroke="#1e1e1e" stroke-width="2" />
 <rect x="1190" y="-115" width="54" height="45" rx="12" ry="12" fill="#99e9f2" stroke="#1e1e1e" stroke-width="2" />
 <rect x="1340" y="-115" width="54" height="45" rx="12" ry="12" fill="#ffc9c9" stroke="#1e1e1e" stroke-width="2" />
-<rect x="0" y="120" width="260" height="90" rx="12" ry="12" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2" />
-<polygon points="500,80 660,165 500,250 340,165" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2" stroke-linejoin="round" />
-<rect x="750" y="120" width="280" height="90" rx="12" ry="12" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2" />
-<polygon points="1250,80 1390,165 1250,250 1110,165" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2" stroke-linejoin="round" />
-<rect x="1470" y="120" width="270" height="90" rx="12" ry="12" fill="#eebefa" stroke="#1e1e1e" stroke-width="2" />
-<polygon points="500,340 660,425 500,510 340,425" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2" stroke-linejoin="round" />
-<ellipse cx="145" cy="425" rx="105" ry="45" fill="#e9ecef" stroke="#1e1e1e" stroke-width="2" />
-<rect x="750" y="380" width="280" height="90" rx="12" ry="12" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2" />
-<rect x="1110" y="375" width="310" height="100" rx="12" ry="12" fill="#eebefa" stroke="#1e1e1e" stroke-width="2" />
-<ellipse cx="1620" cy="425" rx="120" ry="45" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2" />
-<path d="M260,165 L336,165" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M324.3,170.7 L336,165 L324.3,159.3" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M660,165 L746,165" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M734.3,170.7 L746,165 L734.3,159.3" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M1030,165 L1106,165" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M1094.3,170.7 L1106,165 L1094.3,159.3" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M1390,165 L1466,165" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M1454.3,170.7 L1466,165 L1454.3,159.3" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M500,250 L500,336" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="0" y="115" width="290" height="100" rx="12" ry="12" fill="#eebefa" stroke="#1e1e1e" stroke-width="2" />
+<rect x="370" y="120" width="260" height="90" rx="12" ry="12" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2" />
+<polygon points="860,80 1010,165 860,250 710,165" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2" stroke-linejoin="round" />
+<rect x="1100" y="110" width="330" height="110" rx="12" ry="12" fill="#eebefa" stroke="#1e1e1e" stroke-width="2" />
+<ellipse cx="1630" cy="165" rx="120" ry="45" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2" />
+<polygon points="500,340 650,425 500,510 350,425" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2" stroke-linejoin="round" />
+<rect x="740" y="380" width="270" height="90" rx="12" ry="12" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2" />
+<rect x="1100" y="375" width="330" height="100" rx="12" ry="12" fill="#eebefa" stroke="#1e1e1e" stroke-width="2" />
+<ellipse cx="1630" cy="425" rx="120" ry="45" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2" />
+<path d="M290,165 L366,165" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M354.3,170.7 L366,165 L354.3,159.3" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M630,165 L706,165" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M694.3,170.7 L706,165 L694.3,159.3" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1010,165 L1096,165" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1084.3,170.7 L1096,165 L1084.3,159.3" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1430,165 L1506,165" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1494.3,170.7 L1506,165 L1494.3,159.3" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M500,210 L500,336" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
 <path d="M494.3,324.3 L500,336 L505.7,324.3" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M340,425 L254,425" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M265.7,419.3 L254,425 L265.7,430.7" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M660,425 L746,425" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M734.3,430.7 L746,425 L734.3,419.3" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M1030,425 L1106,425" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M1094.3,430.7 L1106,425 L1094.3,419.3" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M1420,425 L1496,425" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M1484.3,430.7 L1496,425 L1484.3,419.3" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M650,425 L736,425" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M724.3,430.7 L736,425 L724.3,419.3" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1010,425 L1096,425" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1084.3,430.7 L1096,425 L1084.3,419.3" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1430,425 L1506,425" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1494.3,430.7 L1506,425 L1494.3,419.3" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
 <text x="0" y="-145.8" text-anchor="start" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="36" font-weight="600" fill="#1e1e1e">
   <tspan x="0" dy="0">Legend</tspan>
 </text>
@@ -60,67 +57,62 @@
   <tspan x="1408" dy="0">Builders</tspan>
 </text>
 <text x="0" y="1.5999999999999979" text-anchor="start" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="28" font-weight="600" fill="#1e1e1e">
-  <tspan x="0" dy="0">PostMortemSystem Lifecycle &amp; Corpse Spawning (feat/091)</tspan>
+  <tspan x="0" dy="0">PostMortemSystem: Decapitation, Circular Head &amp; Persistent Corpse (feat/119)</tspan>
 </text>
-<text x="130" y="147.45" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
-  <tspan x="130" dy="0">PostMortemSystem.update()</tspan>
-  <tspan x="130" dy="22.5">Iterate entities with</tspan>
-  <tspan x="130" dy="22.5">state &amp; sprite</tspan>
+<text x="145" y="147.45" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
+  <tspan x="145" dy="0">PlayerCollisionHandler</tspan>
+  <tspan x="145" dy="22.5">Sword bottom &lt;= neckY?</tspan>
+  <tspan x="145" dy="22.5">DEAD_NO_HEAD + deathDirection</tspan>
 </text>
-<text x="500" y="158.7" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
-  <tspan x="500" dy="0">State is DEAD or</tspan>
-  <tspan x="500" dy="22.5">DEAD_NO_HEAD?</tspan>
+<text x="500" y="147.45" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
+  <tspan x="500" dy="0">PostMortemSystem.update()</tspan>
+  <tspan x="500" dy="22.5">Track activeDeaths</tspan>
+  <tspan x="500" dy="22.5">snapshot (x, y, flipX)</tspan>
 </text>
-<text x="890" y="147.45" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
-  <tspan x="890" dy="0">Update activeDeaths</tspan>
-  <tspan x="890" dy="22.5">snapshot (deathState,</tspan>
-  <tspan x="890" dy="22.5">resting x, y, flipX)</tspan>
+<text x="860" y="158.7" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
+  <tspan x="860" dy="0">First tick in</tspan>
+  <tspan x="860" dy="22.5">DEAD_NO_HEAD?</tspan>
 </text>
-<text x="1250" y="158.7" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
-  <tspan x="1250" dy="0">First tick</tspan>
-  <tspan x="1250" dy="22.5">in death state?</tspan>
+<text x="1265" y="136.2" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
+  <tspan x="1265" dy="0">HeadPostMortemHandler</tspan>
+  <tspan x="1265" dy="22.5">Spawn circular Matter spr_head</tspan>
+  <tspan x="1265" dy="22.5">Launch along deathDirection</tspan>
+  <tspan x="1265" dy="22.5">(DEBRIS -&gt; WORLD terrain only)</tspan>
 </text>
-<text x="1605" y="147.45" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
-  <tspan x="1605" dy="0">IPostMortemHandler</tspan>
-  <tspan x="1605" dy="22.5">onDeathStart()</tspan>
-  <tspan x="1605" dy="22.5">(future: head / blood)</tspan>
+<text x="1630" y="158.7" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
+  <tspan x="1630" dy="0">Head bounces &amp;</tspan>
+  <tspan x="1630" dy="22.5">rests on terrain</tspan>
 </text>
 <text x="500" y="418.7" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
-  <tspan x="500" dy="0">Has activeDeaths</tspan>
-  <tspan x="500" dy="22.5">snapshot?</tspan>
+  <tspan x="500" dy="0">Exited death state</tspan>
+  <tspan x="500" dy="22.5">with snapshot?</tspan>
 </text>
-<text x="145" y="418.7" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
-  <tspan x="145" dy="0">No-op</tspan>
-  <tspan x="145" dy="22.5">(Entity alive)</tspan>
-</text>
-<text x="890" y="418.7" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
-  <tspan x="890" dy="0">Remove snapshot &amp;</tspan>
-  <tspan x="890" dy="22.5">dispatch onDeathEnd()</tspan>
+<text x="875" y="418.7" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
+  <tspan x="875" dy="0">Clear snapshot &amp;</tspan>
+  <tspan x="875" dy="22.5">reset deathDirection</tspan>
 </text>
 <text x="1265" y="396.2" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
   <tspan x="1265" dy="0">CorpsePostMortemHandler</tspan>
-  <tspan x="1265" dy="22.5">Spawn visual Sprite (frame 1)</tspan>
-  <tspan x="1265" dy="22.5">at snapshot (x, y), flipX,</tspan>
+  <tspan x="1265" dy="22.5">Spawn visual spr_dead /</tspan>
+  <tspan x="1265" dy="22.5">spr_deadnohead (frame 1)</tspan>
   <tspan x="1265" dy="22.5">DEPTH.ENTITIES - 1</tspan>
 </text>
-<text x="1620" y="418.7" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
-  <tspan x="1620" dy="0">Corpse persists</tspan>
-  <tspan x="1620" dy="22.5">until scene shutdown</tspan>
+<text x="1630" y="418.7" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
+  <tspan x="1630" dy="0">Corpse persists</tspan>
+  <tspan x="1630" dy="22.5">until scene shutdown</tspan>
 </text>
-<text x="703" y="151.4" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="16" font-weight="500" fill="#1e1e1e">
-  <tspan x="703" dy="0">Yes</tspan>
+<text x="668" y="151.4" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="16" font-weight="500" fill="#1e1e1e">
+  <tspan x="668" dy="0">Still dead</tspan>
 </text>
-<text x="1428" y="151.4" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="16" font-weight="500" fill="#1e1e1e">
-  <tspan x="1428" dy="0">Yes</tspan>
+<text x="1053" y="127.4" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="16" font-weight="500" fill="#1e1e1e">
+  <tspan x="1053" dy="0">Yes</tspan>
+  <tspan x="1053" dy="20">(onDeathStart)</tspan>
 </text>
-<text x="524" y="297.4" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="16" font-weight="500" fill="#1e1e1e">
-  <tspan x="524" dy="0">No</tspan>
+<text x="546" y="277.4" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="16" font-weight="500" fill="#1e1e1e">
+  <tspan x="546" dy="0">Alive again</tspan>
 </text>
-<text x="297" y="411.4" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="16" font-weight="500" fill="#1e1e1e">
-  <tspan x="297" dy="0">No</tspan>
-</text>
-<text x="703" y="407.4" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="16" font-weight="500" fill="#1e1e1e">
-  <tspan x="703" dy="-14">Yes</tspan>
-  <tspan x="703" dy="20">(death ended)</tspan>
+<text x="693" y="387.4" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="16" font-weight="500" fill="#1e1e1e">
+  <tspan x="693" dy="0">Yes</tspan>
+  <tspan x="693" dy="20">(onDeathEnd)</tspan>
 </text>
 </svg>

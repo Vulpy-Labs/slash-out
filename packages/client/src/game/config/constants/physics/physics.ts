@@ -1,6 +1,11 @@
+const COLLISION_CATEGORY = {
+  WORLD: 0x0001,
+  DEBRIS: 0x0004,
+} as const;
+
 const PHYSICS = {
   GRAVITY: 1.5,
   EXTERNAL_FORCE_DECAY: 0.85,
 } as const;
 
-export { PHYSICS };
+export { COLLISION_CATEGORY, PHYSICS };

@@ -1,4 +1,4 @@
-import { DEPTH, ENTITY_TYPES, SWORD, SWORD_STATE } from '@/config/constants';
+import { COLLISION_CATEGORY, DEPTH, ENTITY_TYPES, SWORD, SWORD_STATE } from '@/config/constants';
 import { GlobalEntity } from '@/ecs/entities';
 import {
   defaultInput,
@@ -39,6 +39,7 @@ export class SwordWeaponHandler implements IWeaponHandler {
 
     sprite.setSensor(true);
     sprite.setIgnoreGravity(true);
+    sprite.setCollidesWith(COLLISION_CATEGORY.WORLD);
     sprite.setVisible(false);
     sprite.setDepth(DEPTH.ENTITIES);
 

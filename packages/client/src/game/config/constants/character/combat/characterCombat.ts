@@ -5,6 +5,19 @@ const CHARACTER_COMBAT = {
   DEATH: {
     DURATION_TICKS: 65,
   },
+  DECAPITATION: {
+    NECK_OFFSET_Y: -2,
+    HEAD_RADIUS: 4,
+    HEAD_SPAWN_OFFSET_Y: -4,
+    HEAD_BOUNCE: 0.45,
+    HEAD_FRICTION: 0.3,
+    HEAD_FRICTION_AIR: 0.01,
+    HEAD_ANGULAR_VELOCITY: 0.18,
+    HEAD_LAUNCH_VELOCITY: {
+      X: 3.5,
+      Y: -4.5,
+    },
+  },
 } as const;
 
 export { CHARACTER_COMBAT };
