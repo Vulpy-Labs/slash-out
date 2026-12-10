@@ -1,6 +1,7 @@
 import { MapBuilder } from '@/builders';
 import { EntityManager } from '@/managers';
 import { MatchConfig } from '@/ecs/components';
+import { LifeHud } from '@/scenes/ui/hud';
 import {
   AnimationSystem,
   CollisionSystem,
@@ -34,6 +35,7 @@ export class MatchScene extends Phaser.Scene {
   private movementSystem: MovementSystem;
   private velocitySystem: VelocitySystem;
   private animationSystem: AnimationSystem;
+  private lifeHud: LifeHud;
 
   constructor() {
     super('MatchScene');
@@ -50,6 +52,7 @@ export class MatchScene extends Phaser.Scene {
     this.initializeSystems();
     this.initializeBuilders();
     this.initializeManagers();
+    this.initializeHud();
   }
 
   initializeSystems() {
@@ -75,6 +78,10 @@ export class MatchScene extends Phaser.Scene {
     });
   }
 
+  initializeHud() {
+    this.lifeHud = new LifeHud({ scene: this });
+  }
+
   initializeEntities() {
     this.entities = this.entityManager.getAll();
   }
@@ -82,11 +89,13 @@ export class MatchScene extends Phaser.Scene {
   preload() {
     this.mapBuilder.load();
     this.entityManager.load();
+    this.lifeHud.load();
   }
 
   create() {
     this.createMap();
     this.createPlayers();
+    this.createHud();
     this.createKeyboardInputs();
     this.createAnimations();
     this.createCollisionListeners();
@@ -99,6 +108,10 @@ export class MatchScene extends Phaser.Scene {
 
   createPlayers() {
     this.entityManager.createPlayers(this.spawnPoints);
+  }
+
+  createHud() {
+    this.lifeHud.create({ entities: this.entities });
   }
 
   createKeyboardInputs() {
@@ -119,6 +132,7 @@ export class MatchScene extends Phaser.Scene {
     this.velocitySystem.update({ entities: this.entities });
     this.stateSystem.update({ entities: this.entities });
     this.lifeSystem.update({ entities: this.entities });
+    this.lifeHud.update({ entities: this.entities });
     this.weaponSystem.update({ entities: this.entities });
     this.animationSystem.update({ entities: this.entities });
   }
