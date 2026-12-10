@@ -1,4 +1,4 @@
-import { BULLET, DEPTH, ENTITY_TYPES, GUN_STATE } from '@/config/constants';
+import { BULLET, COLLISION_CATEGORY, DEPTH, ENTITY_TYPES, GUN_STATE } from '@/config/constants';
 import { GlobalEntity } from '@/ecs/entities';
 import { defaultBulletAnimation, defaultMovement } from '@/utils/factories/ecs/components';
 import { IWeaponHandler } from '../types.i';
@@ -44,6 +44,7 @@ export class GunWeaponHandler implements IWeaponHandler {
     sprite.setSensor(true);
     sprite.setFixedRotation();
     sprite.setIgnoreGravity(true);
+    sprite.setCollidesWith(COLLISION_CATEGORY.WORLD);
     sprite.setVisible(false);
     sprite.setDepth(DEPTH.ENTITIES);
 
