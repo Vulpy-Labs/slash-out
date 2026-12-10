@@ -1,5 +1,5 @@
 import { CHARACTER_STATE } from '@/config/constants';
-import { CorpsePostMortemHandler, IPostMortemHandler } from './handlers';
+import { CorpsePostMortemHandler, HeadPostMortemHandler, IPostMortemHandler } from './handlers';
 import {
   BuildSnapshotProp,
   DeathState,
@@ -14,7 +14,7 @@ class PostMortemSystem {
   private readonly activeDeaths: Map<string, PostMortemSnapshot> = new Map();
 
   constructor({ scene }: PostMortemSystemProp) {
-    this.handlers = [new CorpsePostMortemHandler({ scene })];
+    this.handlers = [new CorpsePostMortemHandler({ scene }), new HeadPostMortemHandler({ scene })];
   }
 
   registerHandler({ handler }: { handler: IPostMortemHandler }): void {
@@ -45,6 +45,7 @@ class PostMortemSystem {
         this.handlers.forEach(handler => {
           handler.onDeathEnd?.({ entity, snapshot: existingSnapshot, entities });
         });
+        entity.state.deathDirection = undefined;
       }
     });
   }
