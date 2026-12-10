@@ -5,5 +5,6 @@ export * from './velocity';
 export * from './animation';
 export * from './state';
 export * from './life';
+export * from './post-mortem';
 export * from './weapon';
 export * from './collision';

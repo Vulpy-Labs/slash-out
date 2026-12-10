@@ -9,6 +9,7 @@ import {
   KeymapSystem,
   LifeSystem,
   MovementSystem,
+  PostMortemSystem,
   VelocitySystem,
   StateSystem,
   WeaponSystem,
@@ -30,6 +31,7 @@ export class MatchScene extends Phaser.Scene {
   private inputSystem: InputSystem;
   private stateSystem: StateSystem;
   private lifeSystem: LifeSystem;
+  private postMortemSystem: PostMortemSystem;
   private weaponSystem: WeaponSystem;
   private collisionSystem: CollisionSystem;
   private movementSystem: MovementSystem;
@@ -62,6 +64,7 @@ export class MatchScene extends Phaser.Scene {
     this.velocitySystem = new VelocitySystem({ scene: this });
     this.stateSystem = new StateSystem();
     this.lifeSystem = new LifeSystem();
+    this.postMortemSystem = new PostMortemSystem({ scene: this });
     this.weaponSystem = new WeaponSystem();
     this.collisionSystem = new CollisionSystem();
     this.animationSystem = new AnimationSystem({ scene: this });
@@ -99,6 +102,9 @@ export class MatchScene extends Phaser.Scene {
     this.createKeyboardInputs();
     this.createAnimations();
     this.createCollisionListeners();
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.postMortemSystem.destroy();
+    });
   }
 
   createMap() {
@@ -133,6 +139,7 @@ export class MatchScene extends Phaser.Scene {
     this.stateSystem.update({ entities: this.entities });
     this.lifeSystem.update({ entities: this.entities });
     this.lifeHud.update({ entities: this.entities });
+    this.postMortemSystem.update({ entities: this.entities });
     this.weaponSystem.update({ entities: this.entities });
     this.animationSystem.update({ entities: this.entities });
   }
