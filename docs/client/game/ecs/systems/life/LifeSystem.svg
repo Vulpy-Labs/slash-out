@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-47 -220 1807 820" width="1807" height="820">
+<rect x="-47" y="-220" width="1807" height="820" fill="#ffffff" />
+<rect x="0" y="-115" width="54" height="45" rx="12" ry="12" fill="#e9ecef" stroke="#1e1e1e" stroke-width="2" />
+<rect x="180" y="-115" width="54" height="45" rx="12" ry="12" fill="#ffec99" stroke="#1e1e1e" stroke-width="2" />
+<rect x="480" y="-115" width="54" height="45" rx="12" ry="12" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2" />
+<rect x="710" y="-115" width="54" height="45" rx="12" ry="12" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2" />
+<rect x="950" y="-115" width="54" height="45" rx="12" ry="12" fill="#eebefa" stroke="#1e1e1e" stroke-width="2" />
+<rect x="1190" y="-115" width="54" height="45" rx="12" ry="12" fill="#99e9f2" stroke="#1e1e1e" stroke-width="2" />
+<rect x="1340" y="-115" width="54" height="45" rx="12" ry="12" fill="#ffc9c9" stroke="#1e1e1e" stroke-width="2" />
+<rect x="0" y="70" width="250" height="90" rx="12" ry="12" fill="#ffec99" stroke="#1e1e1e" stroke-width="2" />
+<rect x="340" y="70" width="260" height="90" rx="12" ry="12" fill="#ffc9c9" stroke="#1e1e1e" stroke-width="2" />
+<rect x="690" y="70" width="300" height="90" rx="12" ry="12" fill="#ffec99" stroke="#1e1e1e" stroke-width="2" />
+<rect x="1120" y="70" width="270" height="90" rx="12" ry="12" fill="#99e9f2" stroke="#1e1e1e" stroke-width="2" />
+<rect x="0" y="270" width="250" height="90" rx="12" ry="12" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2" />
+<polygon points="470,230 620,315 470,400 320,315" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2" stroke-linejoin="round" />
+<rect x="335" y="470" width="270" height="90" rx="12" ry="12" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2" />
+<polygon points="845,230 990,315 845,400 700,315" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2" stroke-linejoin="round" />
+<rect x="1080" y="270" width="280" height="90" rx="12" ry="12" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2" />
+<ellipse cx="1585" cy="315" rx="135" ry="45" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2" />
+<rect x="705" y="470" width="280" height="90" rx="12" ry="12" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2" />
+<path d="M250,115 L336,115" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M324.3,120.7 L336,115 L324.3,109.3" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M600,115 L686,115" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M674.3,120.7 L686,115 L674.3,109.3" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M990,115 L1116,115" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1104.3,120.7 L1116,115 L1104.3,109.3" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M250,315 L316,315" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M304.3,320.7 L316,315 L304.3,309.3" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M470,400 L470,466" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M464.3,454.3 L470,466 L475.7,454.3" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M605,515 L660,515 L660,345 L706,345" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M694.3,350.7 L706,345 L694.3,339.3" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M620,315 L696,315" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M684.3,320.7 L696,315 L684.3,309.3" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M990,315 L1076,315" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1064.3,320.7 L1076,315 L1064.3,309.3" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1360,315 L1446,315" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1434.3,320.7 L1446,315 L1434.3,309.3" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M845,230 L845,195 L1585,195 L1585,266" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1579.3,254.3 L1585,266 L1590.7,254.3" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M985,515 L1220,515 L1220,364" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1225.7,375.7 L1220,364 L1214.3,375.7" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1585,270 L1585,115 L1394,115" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1405.7,109.3 L1394,115 L1405.7,120.7" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="0" y="-145.8" text-anchor="start" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="36" font-weight="600" fill="#1e1e1e">
+  <tspan x="0" dy="0">Legend</tspan>
+</text>
+<text x="68" y="-84.6" text-anchor="start" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="32" font-weight="600" fill="#1e1e1e">
+  <tspan x="68" dy="0">Core</tspan>
+</text>
+<text x="248" y="-84.6" text-anchor="start" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="32" font-weight="600" fill="#1e1e1e">
+  <tspan x="248" dy="0">Components</tspan>
+</text>
+<text x="548" y="-84.6" text-anchor="start" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="32" font-weight="600" fill="#1e1e1e">
+  <tspan x="548" dy="0">Entities</tspan>
+</text>
+<text x="778" y="-84.6" text-anchor="start" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="32" font-weight="600" fill="#1e1e1e">
+  <tspan x="778" dy="0">Systems</tspan>
+</text>
+<text x="1018" y="-84.6" text-anchor="start" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="32" font-weight="600" fill="#1e1e1e">
+  <tspan x="1018" dy="0">Handler</tspan>
+</text>
+<text x="1258" y="-84.6" text-anchor="start" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="32" font-weight="600" fill="#1e1e1e">
+  <tspan x="1258" dy="0">UI</tspan>
+</text>
+<text x="1408" y="-84.6" text-anchor="start" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="32" font-weight="600" fill="#1e1e1e">
+  <tspan x="1408" dy="0">Builders</tspan>
+</text>
+<text x="0" y="1.5999999999999979" text-anchor="start" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="28" font-weight="600" fill="#1e1e1e">
+  <tspan x="0" dy="0">LifeSystem ECS Execution &amp; HUD Flow (feat/090)</tspan>
+</text>
+<text x="125" y="108.7" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
+  <tspan x="125" dy="0">MatchConfig</tspan>
+  <tspan x="125" dy="22.5">initialLives (default 3)</tspan>
+</text>
+<text x="470" y="108.7" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
+  <tspan x="470" dy="0">PlayerBuilder</tspan>
+  <tspan x="470" dy="22.5">defaultLife({ initialLives })</tspan>
+</text>
+<text x="840" y="97.45" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
+  <tspan x="840" dy="0">LifeComponent</tspan>
+  <tspan x="840" dy="22.5">current, max, pendingLifeChange</tspan>
+  <tspan x="840" dy="22.5">hasCountedDeath, isEliminated</tspan>
+</text>
+<text x="1255" y="97.45" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
+  <tspan x="1255" dy="0">LifeHud (DEPTH.UI)</tspan>
+  <tspan x="1255" dy="22.5">Sync top-corner hearts</tspan>
+  <tspan x="1255" dy="22.5">with life.current</tspan>
+</text>
+<text x="125" y="308.7" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
+  <tspan x="125" dy="0">LifeSystem.update()</tspan>
+  <tspan x="125" dy="22.5">Iterate entities with life</tspan>
+</text>
+<text x="470" y="308.7" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
+  <tspan x="470" dy="0">DEAD / DEAD_NO_HEAD</tspan>
+  <tspan x="470" dy="22.5">&amp; !hasCountedDeath?</tspan>
+</text>
+<text x="470" y="508.7" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
+  <tspan x="470" dy="0">pendingLifeChange -= 1</tspan>
+  <tspan x="470" dy="22.5">hasCountedDeath = true</tspan>
+</text>
+<text x="845" y="308.7" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
+  <tspan x="845" dy="0">pendingLifeChange</tspan>
+  <tspan x="845" dy="22.5">!== 0?</tspan>
+</text>
+<text x="1220" y="297.45" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
+  <tspan x="1220" dy="0">Apply change &amp; clamp</tspan>
+  <tspan x="1220" dy="22.5">[LIFE.MIN, life.max]</tspan>
+  <tspan x="1220" dy="22.5">Reset pendingLifeChange = 0</tspan>
+</text>
+<text x="1585" y="308.7" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
+  <tspan x="1585" dy="0">Sync isEliminated</tspan>
+  <tspan x="1585" dy="22.5">(current &lt;= 0)</tspan>
+</text>
+<text x="845" y="497.45" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
+  <tspan x="845" dy="0">Direct Helpers</tspan>
+  <tspan x="845" dy="22.5">addLife / reduceLife</tspan>
+  <tspan x="845" dy="22.5">setLives / resetLives</tspan>
+</text>
+<text x="1053" y="101.4" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="16" font-weight="500" fill="#1e1e1e">
+  <tspan x="1053" dy="0">reads</tspan>
+</text>
+<text x="494" y="437.4" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="16" font-weight="500" fill="#1e1e1e">
+  <tspan x="494" dy="0">Yes</tspan>
+</text>
+<text x="658" y="275.4" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="16" font-weight="500" fill="#1e1e1e">
+  <tspan x="658" dy="0">No (reset flag</tspan>
+  <tspan x="658" dy="20">if alive)</tspan>
+</text>
+<text x="1033" y="301.4" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="16" font-weight="500" fill="#1e1e1e">
+  <tspan x="1033" dy="0">Yes</tspan>
+</text>
+<text x="1215" y="183.4" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="16" font-weight="500" fill="#1e1e1e">
+  <tspan x="1215" dy="0">No</tspan>
+</text>
+<text x="1130" y="539.4" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="16" font-weight="500" fill="#1e1e1e">
+  <tspan x="1130" dy="0">clamped mutation</tspan>
+</text>
+<text x="1495" y="101.4" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="16" font-weight="500" fill="#1e1e1e">
+  <tspan x="1495" dy="0">next frame UI sync</tspan>
+</text>
+</svg>
