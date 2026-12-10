@@ -12,6 +12,14 @@ export class GunWeaponHandler implements IWeaponHandler {
         scene.load.image(key, url);
       }
     }
+
+    for (let i = 0; i < BULLET.DESTRUCTION.FRAME_COUNT; i++) {
+      const key = `spr_bullet_destruction_${i}`;
+      const url = `assets/sprites/combat/range/spr_bullet/spr_bullet_destruction/spr_bullet_destruction_${i}.png`;
+      if (!scene.textures.exists(key)) {
+        scene.load.image(key, url);
+      }
+    }
   }
 
   build({
