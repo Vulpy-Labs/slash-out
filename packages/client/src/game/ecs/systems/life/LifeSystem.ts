@@ -2,6 +2,7 @@ import { CHARACTER_STATE, LIFE } from '@/config/constants';
 import {
   ApplyLifeChangeProp,
   ClampLivesProp,
+  IsValidPositiveAmountProp,
   LifeMutationProp,
   LifeResetProp,
   LifeSetProp,
@@ -31,7 +32,7 @@ class LifeSystem {
   }
 
   addLife({ entity, amount = 1 }: LifeMutationProp): void {
-    if (!entity.life || !this.isValidPositiveAmount(amount)) return;
+    if (!entity.life || !this.isValidPositiveAmount({ amount })) return;
 
     this.applyLifeChange({
       life: entity.life,
@@ -40,7 +41,7 @@ class LifeSystem {
   }
 
   reduceLife({ entity, amount = 1 }: LifeMutationProp): void {
-    if (!entity.life || !this.isValidPositiveAmount(amount)) return;
+    if (!entity.life || !this.isValidPositiveAmount({ amount })) return;
 
     this.applyLifeChange({
       life: entity.life,
@@ -97,7 +98,7 @@ class LifeSystem {
     return Math.min(max, Math.max(LIFE.MIN, value));
   }
 
-  private isValidPositiveAmount(amount: number): boolean {
+  private isValidPositiveAmount({ amount }: IsValidPositiveAmountProp): boolean {
     return typeof amount === 'number' && Number.isFinite(amount) && Math.floor(amount) > 0;
   }
 }

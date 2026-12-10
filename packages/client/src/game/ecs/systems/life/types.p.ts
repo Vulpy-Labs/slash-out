@@ -35,6 +35,10 @@ type ClampLivesProp = {
   max: number;
 };
 
+type IsValidPositiveAmountProp = {
+  amount: number;
+};
+
 export type {
   LifeSystemUpdateProp,
   LifeMutationProp,
@@ -43,4 +47,5 @@ export type {
   TrackDeathTransitionProp,
   ApplyLifeChangeProp,
   ClampLivesProp,
+  IsValidPositiveAmountProp,
 };
