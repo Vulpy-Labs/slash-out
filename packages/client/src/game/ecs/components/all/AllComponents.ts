@@ -2,6 +2,7 @@ import type { AnimationComponent } from '../animation';
 import type { CharacterComponent } from '../character';
 import type { InputComponent } from '../input';
 import type { KeymapComponent } from '../keymap';
+import type { LifeComponent } from '../life';
 import type { MatchConfig } from '../match';
 import type { MovementComponent } from '../movement';
 import type { StateComponent } from '../state';
@@ -16,6 +17,7 @@ interface AllComponentsList {
   character?: CharacterComponent;
   animation?: AnimationComponent;
   state?: StateComponent;
+  life?: LifeComponent;
 }
 
 export type { AllComponentsList };

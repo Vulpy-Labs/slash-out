@@ -7,6 +7,7 @@ export * from './tiled';
 export * from './character';
 export * from './animation';
 export * from './state';
+export * from './life';
 
 // ! This should always come last
 export * from './all';
