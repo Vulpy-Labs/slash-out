@@ -1,22 +1,52 @@
+import { EntityTypes } from '@/config/constants';
 import { GlobalEntity } from '@/ecs/entities';
-import { MatchConfig } from '@/ecs/components';
-
-type RegisterEntityOptionsProp = {
-  isPlayer?: boolean;
-};
+import { EntityCreatePayloadMap, EntityLoadPayloadMap } from './types.t';
 
 type EntityManagerProp = {
   scene: Phaser.Scene;
-  matchConfig: MatchConfig;
 };
 
-type RegisterEntityProp = {
-  entity: GlobalEntity;
-  options?: RegisterEntityOptionsProp;
+type LoadEntityProp<T extends EntityTypes> = EntityLoadPayloadMap[T] extends void
+  ? { entityType: T; payload?: undefined }
+  : { entityType: T; payload: EntityLoadPayloadMap[T] };
+
+type CreateEntityProp<T extends EntityTypes> = {
+  entityType: T;
+  payload: EntityCreatePayloadMap[T];
 };
 
-type DestroyEntityProp = {
+type GetEntityProp = {
   id: string;
 };
 
-export type { EntityManagerProp, RegisterEntityProp, DestroyEntityProp };
+type GetEntitiesByTypeProp<T extends EntityTypes = EntityTypes> = {
+  entityType: T;
+};
+
+type DeleteEntityProp = {
+  id: string;
+};
+
+type RegisterEntityProp<T extends GlobalEntity = GlobalEntity> = {
+  entity: T;
+};
+
+type GetBuilderProp<T extends EntityTypes> = {
+  entityType: T;
+};
+
+type GenerateFallbackIdProp = {
+  entityType: EntityTypes;
+};
+
+export type {
+  EntityManagerProp,
+  LoadEntityProp,
+  CreateEntityProp,
+  GetEntityProp,
+  GetEntitiesByTypeProp,
+  DeleteEntityProp,
+  RegisterEntityProp,
+  GetBuilderProp,
+  GenerateFallbackIdProp,
+};

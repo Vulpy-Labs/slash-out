@@ -1,11 +1,11 @@
 import { MatchConfigCharacter } from '@/ecs/components';
-import { GlobalEntity } from '@/ecs/entities';
-
-type OnEntityCreatedCallback = (entity: GlobalEntity) => void;
 
 type PlayerBuilderProp = {
   scene: Phaser.Scene;
-  onEntityCreated: OnEntityCreatedCallback;
+};
+
+type PlayerBuilderLoadProp = {
+  character: MatchConfigCharacter;
 };
 
 type PlayerBuilderPayloadProp = {
@@ -27,8 +27,8 @@ type MountPlayerEntityProp = {
 
 export type {
   PlayerBuilderProp,
+  PlayerBuilderLoadProp,
   MountPlayerEntityProp,
   CreatePlayerSpriteProp,
-  OnEntityCreatedCallback,
   PlayerBuilderPayloadProp,
 };
