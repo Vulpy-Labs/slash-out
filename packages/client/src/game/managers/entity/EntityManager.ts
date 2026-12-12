@@ -21,12 +21,9 @@ class EntityManager {
   private readonly builders: EntityBuilderMap;
   private fallbackIdCounter = 0;
 
-  constructor({ scene, builders }: EntityManagerProp) {
+  constructor({ scene }: EntityManagerProp) {
     this.scene = scene;
-    this.builders = {
-      ...this.createDefaultBuilders(),
-      ...builders,
-    };
+    this.builders = this.createDefaultBuilders();
   }
 
   load<T extends EntityTypes>(props: LoadEntityProp<T>): void {
@@ -49,12 +46,12 @@ class EntityManager {
     return this.entities;
   }
 
-  getByType({ entityType }: GetEntitiesByTypeProp): GlobalEntity[] {
-    const matchingEntities: GlobalEntity[] = [];
+  getByType<T extends EntityTypes>({ entityType }: GetEntitiesByTypeProp<T>): EntityTypeMap[T][] {
+    const matchingEntities: EntityTypeMap[T][] = [];
 
     for (const entity of this.entities.values()) {
       if (entity.entityType === entityType) {
-        matchingEntities.push(entity);
+        matchingEntities.push(entity as EntityTypeMap[T]);
       }
     }
 
@@ -144,6 +141,7 @@ class EntityManager {
     }
 
     if (this.entities.has(entity.entityId)) {
+      entity.sprite?.destroy();
       throw new Error(`Entity with id "${entity.entityId}" already exists.`);
     }
 

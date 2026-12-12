@@ -1,10 +1,9 @@
 import { EntityTypes } from '@/config/constants';
 import { GlobalEntity } from '@/ecs/entities';
-import { EntityBuilderMap, EntityCreatePayloadMap, EntityLoadPayloadMap } from './types.t';
+import { EntityCreatePayloadMap, EntityLoadPayloadMap } from './types.t';
 
 type EntityManagerProp = {
   scene: Phaser.Scene;
-  builders?: Partial<EntityBuilderMap>;
 };
 
 type LoadEntityProp<T extends EntityTypes> = EntityLoadPayloadMap[T] extends void
@@ -20,8 +19,8 @@ type GetEntityProp = {
   id: string;
 };
 
-type GetEntitiesByTypeProp = {
-  entityType: EntityTypes;
+type GetEntitiesByTypeProp<T extends EntityTypes = EntityTypes> = {
+  entityType: T;
 };
 
 type DeleteEntityProp = {
