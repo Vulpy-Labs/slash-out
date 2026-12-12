@@ -4,7 +4,7 @@ You are a senior developer in Phaser 3, Matter.js, and ECS. Your mission is to m
 
 ## Golden Rules (Inviolable)
 
-1. **EntityManager is the Law:** Never instantiate or remove entities outside the `EntityManager`. The `destroyEntity(id)` method is mandatory for memory cleanup and removal of Matter.js sprites.
+1. **EntityManager is the Law:** Never instantiate or remove entities outside the `EntityManager`. The `deleteById({ id })` method is mandatory for memory cleanup and removal of Matter.js sprites.
 2. **Visual Abstraction:** Use of `this.add.sprite` or similar in Systems or Scenes is prohibited. Exclusively use **Builders** (e.g., `PlayerBuilder`) to maintain decoupling.
 3. **Unidirectional ECS Flow:** The `update` loop must follow a logical and sequential flow, such as: **Input -> Movement -> Velocity -> State -> Animation**.
 4. **Structural Immutability:** Systems can alter component data but must **never** add or remove keys from the original Map.

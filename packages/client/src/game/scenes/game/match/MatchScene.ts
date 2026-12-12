@@ -1,4 +1,5 @@
 import { MapBuilder } from '@/builders';
+import { ENTITY_TYPES, SWORD } from '@/config/constants';
 import { EntityManager } from '@/managers';
 import { MatchConfig } from '@/ecs/components';
 import {
@@ -66,10 +67,7 @@ export class MatchScene extends Phaser.Scene {
   }
 
   initializeManagers() {
-    this.entityManager = new EntityManager({
-      scene: this,
-      matchConfig: this.matchConfig,
-    });
+    this.entityManager = new EntityManager({ scene: this });
   }
 
   initializeEntities() {
@@ -78,7 +76,7 @@ export class MatchScene extends Phaser.Scene {
 
   preload() {
     this.mapBuilder.load();
-    this.entityManager.load();
+    this.loadEntities();
   }
 
   create() {
@@ -87,6 +85,21 @@ export class MatchScene extends Phaser.Scene {
     this.createKeyboardInputs();
     this.createAnimations();
     this.createCollisionListeners();
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.entityManager.clear();
+    });
+  }
+
+  loadEntities() {
+    this.matchConfig.players.characters.forEach(character => {
+      this.entityManager.load({
+        entityType: ENTITY_TYPES.PLAYER,
+        payload: { character },
+      });
+    });
+
+    this.entityManager.load({ entityType: ENTITY_TYPES.SWORD });
+    this.entityManager.load({ entityType: ENTITY_TYPES.GUN });
   }
 
   createMap() {
@@ -95,7 +108,36 @@ export class MatchScene extends Phaser.Scene {
   }
 
   createPlayers() {
-    this.entityManager.createPlayers(this.spawnPoints);
+    this.matchConfig.players.characters.forEach((character, index) => {
+      const player = this.entityManager.create({
+        entityType: ENTITY_TYPES.PLAYER,
+        payload: {
+          character,
+          spawnPoint: this.spawnPoints[index],
+        },
+      });
+
+      const weaponX = player.sprite.x + SWORD.CONFIG.OFFSET;
+      const weaponY = player.sprite.y;
+
+      this.entityManager.create({
+        entityType: ENTITY_TYPES.SWORD,
+        payload: {
+          x: weaponX,
+          y: weaponY,
+          ownerEntityId: player.entityId,
+        },
+      });
+
+      this.entityManager.create({
+        entityType: ENTITY_TYPES.GUN,
+        payload: {
+          x: weaponX,
+          y: weaponY,
+          ownerEntityId: player.entityId,
+        },
+      });
+    });
   }
 
   createKeyboardInputs() {

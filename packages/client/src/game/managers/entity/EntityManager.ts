@@ -1,137 +1,150 @@
 import { PlayerBuilder, WeaponBuilder } from '@/builders';
-import { ENTITY_TYPES, SWORD } from '@/config/constants';
-
+import { ENTITY_TYPES, EntityTypes } from '@/config/constants';
+import { GlobalEntity } from '@/ecs/entities';
 import { GlobalEntityMap } from '@/scenes/game';
-import { MatchConfig } from '@/ecs/components';
-import { DestroyEntityProp, EntityManagerProp, RegisterEntityProp } from './types.p';
+import {
+  CreateEntityProp,
+  DeleteEntityProp,
+  EntityManagerProp,
+  GenerateFallbackIdProp,
+  GetBuilderProp,
+  GetEntitiesByTypeProp,
+  GetEntityProp,
+  LoadEntityProp,
+  RegisterEntityProp,
+} from './types.p';
+import { EntityBuilderMap, EntityLoadPayloadMap, EntityTypeMap } from './types.t';
 
 class EntityManager {
   private readonly scene: Phaser.Scene;
-  private readonly matchConfig: MatchConfig;
-
   private readonly entities: GlobalEntityMap = new Map();
-  private readonly players: GlobalEntityMap = new Map();
+  private readonly builders: EntityBuilderMap;
+  private fallbackIdCounter = 0;
 
-  private playerBuilder: PlayerBuilder;
-  private weaponBuilder: WeaponBuilder;
-
-  constructor({ scene, matchConfig }: EntityManagerProp) {
+  constructor({ scene, builders }: EntityManagerProp) {
     this.scene = scene;
-    this.matchConfig = matchConfig;
-
-    this.initializeInstances();
+    this.builders = {
+      ...this.createDefaultBuilders(),
+      ...builders,
+    };
   }
 
-  load() {
-    this.loadPlayers();
-    this.loadWeapons();
+  load<T extends EntityTypes>(props: LoadEntityProp<T>): void {
+    const builder = this.getBuilder({ entityType: props.entityType });
+    builder.load(props.payload as EntityLoadPayloadMap[T]);
   }
 
-  createPlayers(spawnPoints?: { x: number; y: number }[]) {
-    this.matchConfig.players.characters.forEach((character, index) => {
-      const spawnPoint = spawnPoints?.[index];
-      this.playerBuilder.build({ character, spawnPoint });
-    });
+  create<T extends EntityTypes>({ entityType, payload }: CreateEntityProp<T>): EntityTypeMap[T] {
+    const builder = this.getBuilder({ entityType });
+    const entity = builder.build(payload);
 
-    this.players.forEach(player => {
-      if (player.sprite) {
-        const swordX = player.sprite.x + SWORD.CONFIG.OFFSET;
-        const swordY = player.sprite.y;
-
-        this.weaponBuilder.build({
-          x: swordX,
-          y: swordY,
-          ownerEntityId: player.entityId,
-          entityType: ENTITY_TYPES.SWORD,
-        });
-
-        this.weaponBuilder.build({
-          x: swordX,
-          y: swordY,
-          ownerEntityId: player.entityId,
-          entityType: ENTITY_TYPES.GUN,
-        });
-      }
-    });
+    return this.registerEntity({ entity });
   }
 
-  getAll() {
+  get({ id }: GetEntityProp): GlobalEntity | undefined {
+    return this.entities.get(id);
+  }
+
+  getAll(): GlobalEntityMap {
     return this.entities;
   }
 
-  getPlayers() {
-    return this.players;
+  getByType({ entityType }: GetEntitiesByTypeProp): GlobalEntity[] {
+    const matchingEntities: GlobalEntity[] = [];
+
+    for (const entity of this.entities.values()) {
+      if (entity.entityType === entityType) {
+        matchingEntities.push(entity);
+      }
+    }
+
+    return matchingEntities;
   }
 
-  destroyEntity({ id }: DestroyEntityProp) {
+  deleteById({ id }: DeleteEntityProp): void {
     const entity = this.entities.get(id);
 
     if (!entity) {
-      console.warn(`Entity with id ${id} not found to destroy.`);
+      console.warn(`Entity with id ${id} not found to delete.`);
       return;
     }
 
-    for (const [childId, childEntity] of this.entities.entries()) {
-      if (childEntity.ownerEntityId === id) {
-        if (childEntity.sprite) {
-          childEntity.sprite.destroy();
-        }
+    const childIds: string[] = [];
 
-        this.entities.delete(childId);
+    for (const [childId, childEntity] of this.entities.entries()) {
+      if (childEntity.ownerEntityId === id && childId !== id) {
+        childIds.push(childId);
       }
     }
+
+    this.entities.delete(id);
 
     if (entity.sprite) {
       entity.sprite.destroy();
     }
 
-    this.players.delete(id);
-    this.entities.delete(id);
+    for (const childId of childIds) {
+      this.deleteById({ id: childId });
+    }
   }
 
-  private initializeInstances() {
-    this.initializeBuilders();
-  }
-
-  private initializeBuilders() {
-    this.playerBuilder = new PlayerBuilder({
-      scene: this.scene,
-      onEntityCreated: entity => this.registerEntity({ entity, options: { isPlayer: true } }),
-    });
-
-    this.weaponBuilder = new WeaponBuilder({
-      scene: this.scene,
-      onEntityCreated: entity => this.registerEntity({ entity, options: { isPlayer: false } }),
-    });
-  }
-
-  private loadPlayers() {
-    this.matchConfig.players.characters.forEach(character => {
-      this.playerBuilder.load({ character });
-    });
-  }
-
-  private loadWeapons() {
-    this.weaponBuilder.load({ entityType: ENTITY_TYPES.SWORD });
-    this.weaponBuilder.load({ entityType: ENTITY_TYPES.GUN });
-  }
-
-  private createPlayerId() {
-    let playerCount = this.players.size + 1;
-
-    while (this.players.has(`player_0${playerCount}`)) {
-      playerCount++;
+  clear(): void {
+    for (const entity of this.entities.values()) {
+      if (entity.sprite) {
+        entity.sprite.destroy();
+      }
     }
 
-    return `player_0${playerCount}`;
+    this.entities.clear();
+    this.fallbackIdCounter = 0;
   }
 
-  private registerEntity({ entity, options }: RegisterEntityProp) {
-    const { isPlayer = false } = options || {};
+  private createDefaultBuilders(): EntityBuilderMap {
+    const weaponBuilder = new WeaponBuilder({ scene: this.scene });
 
-    if (isPlayer) {
-      entity.entityId = this.createPlayerId();
-      this.players.set(entity.entityId, entity);
+    return {
+      [ENTITY_TYPES.PLAYER]: new PlayerBuilder({ scene: this.scene }),
+      [ENTITY_TYPES.SWORD]: {
+        load: () => weaponBuilder.load({ entityType: ENTITY_TYPES.SWORD }),
+        build: payload => weaponBuilder.build({ ...payload, entityType: ENTITY_TYPES.SWORD }),
+      },
+      [ENTITY_TYPES.GUN]: {
+        load: () => weaponBuilder.load({ entityType: ENTITY_TYPES.GUN }),
+        build: payload => weaponBuilder.build({ ...payload, entityType: ENTITY_TYPES.GUN }),
+      },
+    };
+  }
+
+  private getBuilder<T extends EntityTypes>({
+    entityType,
+  }: GetBuilderProp<T>): EntityBuilderMap[T] {
+    const builder = this.builders[entityType];
+
+    if (!builder) {
+      throw new Error(`No entity builder registered for entity type: ${entityType}`);
+    }
+
+    return builder;
+  }
+
+  private generateFallbackId({ entityType }: GenerateFallbackIdProp): string {
+    const prefix = entityType.toLowerCase();
+    let candidate = `${prefix}_${++this.fallbackIdCounter}`;
+
+    while (this.entities.has(candidate)) {
+      candidate = `${prefix}_${++this.fallbackIdCounter}`;
+    }
+
+    return candidate;
+  }
+
+  private registerEntity<T extends GlobalEntity>({ entity }: RegisterEntityProp<T>): T {
+    if (!entity.entityId) {
+      entity.entityId = this.generateFallbackId({ entityType: entity.entityType });
+    }
+
+    if (this.entities.has(entity.entityId)) {
+      throw new Error(`Entity with id "${entity.entityId}" already exists.`);
     }
 
     if (entity.sprite?.body) {
@@ -139,6 +152,8 @@ class EntityManager {
     }
 
     this.entities.set(entity.entityId, entity);
+
+    return entity;
   }
 }
 

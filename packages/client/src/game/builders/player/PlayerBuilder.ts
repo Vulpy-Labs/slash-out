@@ -14,17 +14,21 @@ import {
 } from '@/utils/factories/ecs/components';
 
 import { PlayerEntity } from '@/ecs/entities';
+import { IEntityBuilder } from '../types.i';
 import {
   PlayerBuilderProp,
+  PlayerBuilderLoadProp,
   MountPlayerEntityProp,
   CreatePlayerSpriteProp,
-  OnEntityCreatedCallback,
   PlayerBuilderPayloadProp,
 } from './types.p';
 
-class PlayerBuilder {
+class PlayerBuilder implements IEntityBuilder<
+  PlayerBuilderLoadProp,
+  PlayerBuilderPayloadProp,
+  PlayerEntity
+> {
   private readonly scene: Phaser.Scene;
-  private readonly onEntityCreated: OnEntityCreatedCallback;
 
   private readonly loadingSpritesKeys: Set<string> = new Set();
   private readonly baseCharacterSpritesPath = 'assets/sprites/characters';
@@ -35,20 +39,19 @@ class PlayerBuilder {
     y: 100,
   };
 
-  constructor({ scene, onEntityCreated }: PlayerBuilderProp) {
+  constructor({ scene }: PlayerBuilderProp) {
     this.scene = scene;
-    this.onEntityCreated = onEntityCreated;
   }
 
-  load({ character }: PlayerBuilderPayloadProp) {
+  load({ character }: PlayerBuilderLoadProp): void {
     this.loadCharacterSprites({ character });
   }
 
-  build({ character, spawnPoint }: PlayerBuilderPayloadProp) {
-    this.createPlayer({ character, spawnPoint });
+  build({ character, spawnPoint }: PlayerBuilderPayloadProp): PlayerEntity {
+    return this.createPlayer({ character, spawnPoint });
   }
 
-  private loadCharacterSprites({ character }: PlayerBuilderPayloadProp) {
+  private loadCharacterSprites({ character }: PlayerBuilderLoadProp): void {
     const characterSprites = CHARACTERS_SPRITES_MODEL[character.name];
 
     if (!characterSprites) {
@@ -75,18 +78,17 @@ class PlayerBuilder {
     });
   }
 
-  private createPlayer({ character, spawnPoint }: PlayerBuilderPayloadProp) {
+  private createPlayer({ character, spawnPoint }: PlayerBuilderPayloadProp): PlayerEntity {
     const playerSprite = this.createPlayerSprite({
       character,
       spawnPoint,
       options: { friction: 0 },
     });
-    const playerEntity = this.mountPlayerEntity({
+
+    return this.mountPlayerEntity({
       character,
       sprite: playerSprite,
     });
-
-    this.onEntityCreated(playerEntity);
   }
 
   private createPlayerSprite({ character, frame, options, spawnPoint }: CreatePlayerSpriteProp) {
@@ -103,7 +105,7 @@ class PlayerBuilder {
 
   private mountPlayerEntity({ character, sprite }: MountPlayerEntityProp): PlayerEntity {
     return {
-      entityId: '', // This will be set by the EntityManager when registering the entity
+      entityId: `player_${character.playerRef}`,
       entityType: ENTITY_TYPES.PLAYER,
       sprite,
       character: {
