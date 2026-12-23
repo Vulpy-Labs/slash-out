@@ -33,6 +33,8 @@ export class GunWeaponHandler implements IWeaponHandler {
       height: BULLET.CONFIG.HEIGHT,
     });
 
+    sprite.setFixedRotation();
+    sprite.setFriction(0, 0, 0);
     sprite.setIgnoreGravity(true);
     sprite.setVisible(false);
     sprite.setDepth(DEPTH.ENTITIES);
