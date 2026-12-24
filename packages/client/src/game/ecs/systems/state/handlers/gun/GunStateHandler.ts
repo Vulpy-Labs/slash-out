@@ -16,11 +16,15 @@ class GunStateHandler implements IEntityStateHandler {
       return;
     }
 
+    const owner = entity.ownerEntityId && entities ? entities.get(entity.ownerEntityId) : undefined;
+
     if (state.current === GUN_STATE.IN_FLIGHT) {
+      if (owner?.input) {
+        this.resolveAttackSpamming({ state, input: owner.input });
+      }
       return;
     }
 
-    const owner = entity.ownerEntityId && entities ? entities.get(entity.ownerEntityId) : undefined;
     if (
       !owner ||
       owner.state?.current === CHARACTER_STATE.DEAD ||
