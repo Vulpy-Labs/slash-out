@@ -13,6 +13,7 @@ on:
 concurrency:
   group: pr-summary-${{ github.event_name == 'workflow_dispatch' && inputs.pull_number || github.event.pull_request.number }}
   cancel-in-progress: false
+  queue: max
 
 env:
   PR_NUMBER: ${{ github.event_name == 'workflow_dispatch' && inputs.pull_number || github.event.pull_request.number }}
@@ -207,7 +208,7 @@ jobs:
               }
             });
 
-            let response = null;
+            let responseBody = null;
             let lastError = null;
 
             for (const model of models) {
@@ -219,6 +220,7 @@ jobs:
 
                 let networkError = null;
                 let res = null;
+                let bodyText = '';
                 try {
                   res = await fetch(url, {
                     method: 'POST',
@@ -228,6 +230,7 @@ jobs:
                     body: requestBody,
                     signal: controller.signal
                   });
+                  bodyText = await res.text();
                 } catch (err) {
                   networkError = err;
                 } finally {
@@ -246,12 +249,11 @@ jobs:
                 }
 
                 if (res.ok) {
-                  response = res;
+                  responseBody = bodyText;
                   break;
                 }
 
-                const errText = await res.text();
-                const apiError = new Error(`Gemini API error (${res.status}) on ${model}: ${errText}`);
+                const apiError = new Error(`Gemini API error (${res.status}) on ${model}: ${bodyText}`);
                 lastError = apiError;
 
                 const isRetryable = res.status === 429 || (res.status >= 500 && res.status < 600);
@@ -268,17 +270,17 @@ jobs:
                 }
               }
 
-              if (response) {
+              if (responseBody !== null) {
                 break;
               }
               console.warn(`[${model}] Exhausted retries, trying next fallback model if available.`);
             }
 
-            if (!response) {
+            if (responseBody === null) {
               throw lastError || new Error('All Gemini models failed.');
             }
 
-            const data = await response.json();
+            const data = JSON.parse(responseBody);
             const candidate = data.candidates?.find(c => c?.finishReason === 'STOP');
 
             let summaryText = '';
