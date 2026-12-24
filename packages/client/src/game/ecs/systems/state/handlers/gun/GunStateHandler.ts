@@ -10,6 +10,16 @@ class GunStateHandler implements IEntityStateHandler {
     if (!this.isValidGun(entity)) return;
 
     const { state } = entity;
+    const owner = entity.ownerEntityId && entities ? entities.get(entity.ownerEntityId) : undefined;
+
+    if (owner?.input) {
+      this.resolveAttackSpamming({ state, input: owner.input });
+    }
+
+    if (state.current === GUN_STATE.DESTROYING) {
+      this.resolveDestroyingState({ entity });
+      return;
+    }
 
     if (isTickerActive({ state })) {
       decrementStateTicker({ state });
@@ -37,8 +47,30 @@ class GunStateHandler implements IEntityStateHandler {
     const input = owner.input;
     if (!input) return;
 
-    this.resolveAttackSpamming({ state, input });
     this.resolveGunState({ state, input });
+  }
+
+  private resolveDestroyingState({ entity }: { entity: ValidGunEntity }): void {
+    const { state, sprite, animation } = entity;
+    const destructionAnimKey = animation?.animations[GUN_STATE.DESTROYING]?.key;
+
+    if (sprite && destructionAnimKey) {
+      const currentAnim = sprite.anims.currentAnim;
+      if (currentAnim?.key === destructionAnimKey) {
+        if (!sprite.anims.isPlaying) {
+          state.ticker = 0;
+          state.current = GUN_STATE.IDLE;
+        }
+        return;
+      }
+    }
+
+    if (isTickerActive({ state })) {
+      decrementStateTicker({ state });
+      return;
+    }
+
+    state.current = GUN_STATE.IDLE;
   }
 
   private handleDeadOwner({ state }: { state: StateComponent }): void {

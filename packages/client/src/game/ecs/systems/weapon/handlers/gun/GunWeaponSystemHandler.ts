@@ -25,6 +25,11 @@ class GunWeaponSystemHandler implements IWeaponSystemHandler {
 
     if (entity.state.current === GUN_STATE.FIRING) {
       this.fireBullet({ entity, entities });
+      return;
+    }
+
+    if (entity.state.current === GUN_STATE.IDLE) {
+      this.hideBullet({ entity });
     }
   }
 
@@ -120,6 +125,18 @@ class GunWeaponSystemHandler implements IWeaponSystemHandler {
     this.transformTarget.flipX = false;
     this.transformTarget.moveX = 1;
     this.transformTarget.moveY = 0;
+  }
+
+  private hideBullet({ entity }: { entity: ValidGunWeaponEntity }): void {
+    const { sprite } = entity;
+    if (!sprite.visible) return;
+
+    sprite.setVisible(false);
+    sprite.setDepth(DEPTH.ENTITIES);
+    sprite.setAngle(0);
+    sprite.setFlipX(false);
+    sprite.setPosition(-9999, -9999);
+    sprite.setVelocity(0, 0);
   }
 
   private isValidGun(entity: GlobalEntity): entity is ValidGunWeaponEntity {

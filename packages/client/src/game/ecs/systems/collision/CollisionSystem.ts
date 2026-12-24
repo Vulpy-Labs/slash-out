@@ -62,15 +62,20 @@ class CollisionSystem {
 
         if (!entityA || !entityB) return;
 
+        const stateA = entityA.state?.current;
+        const stateB = entityB.state?.current;
+
         this.handlers.get(entityA.entityType)?.handle({
           affected: entityA,
           collider: entityB,
+          colliderState: stateB,
           entities,
         });
 
         this.handlers.get(entityB.entityType)?.handle({
           affected: entityB,
           collider: entityA,
+          colliderState: stateA,
           entities,
         });
       });

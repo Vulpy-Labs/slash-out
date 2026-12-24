@@ -29,15 +29,18 @@ type PopulateDeflectDirectionProp = {
 
 type IsActiveSwordProp = {
   collider: GlobalEntity;
+  colliderState?: string;
 };
 
 type IsBulletClashProp = {
   affected: ValidGunCollisionEntity;
   collider: GlobalEntity;
+  colliderState?: string;
 };
 
 type IsPlayerProp = {
   collider: GlobalEntity;
+  colliderState?: string;
 };
 
 export type {

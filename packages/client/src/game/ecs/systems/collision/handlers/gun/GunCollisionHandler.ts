@@ -23,11 +23,11 @@ class GunCollisionHandler implements ICollisionSystemHandler {
     flipX: boolean;
   } = { moveX: 0, moveY: 0, angle: 0, flipX: false };
 
-  handle({ affected, collider, entities }: CollisionHandleProp): void {
+  handle({ affected, collider, colliderState, entities }: CollisionHandleProp): void {
     if (!this.isValidGun(affected)) return;
     if (affected.state.current !== GUN_STATE.IN_FLIGHT) return;
 
-    if (this.isActiveSword({ collider })) {
+    if (this.isActiveSword({ collider, colliderState })) {
       if (!collider.ownerEntityId) return;
       const owner = entities.get(collider.ownerEntityId);
       if (!owner) return;
@@ -36,7 +36,7 @@ class GunCollisionHandler implements ICollisionSystemHandler {
       return;
     }
 
-    if (this.isBulletClash({ affected, collider })) {
+    if (this.isBulletClash({ affected, collider, colliderState })) {
       this.deactivateBullet({ bullet: affected });
       if (this.isValidGun(collider)) {
         this.deactivateBullet({ bullet: collider });
@@ -44,7 +44,7 @@ class GunCollisionHandler implements ICollisionSystemHandler {
       return;
     }
 
-    if (this.isPlayer({ collider })) {
+    if (this.isPlayer({ collider, colliderState })) {
       this.deactivateBullet({ bullet: affected });
     }
   }
@@ -118,7 +118,8 @@ class GunCollisionHandler implements ICollisionSystemHandler {
   }
 
   private deactivateBullet({ bullet }: GunCollisionDeactivateProp): void {
-    bullet.state.current = GUN_STATE.IDLE;
+    bullet.state.current = GUN_STATE.DESTROYING;
+    bullet.state.ticker = BULLET.DESTRUCTION.DURATION_TICKS;
     bullet.movement.intent.moveX = 0;
     bullet.movement.intent.moveY = 0;
 
@@ -127,27 +128,28 @@ class GunCollisionHandler implements ICollisionSystemHandler {
       bullet.velocity.vy = 0;
     }
 
-    bullet.sprite.setVisible(false);
-    bullet.sprite.setPosition(-9999, -9999);
     bullet.sprite.setVelocity(0, 0);
   }
 
-  private isActiveSword({ collider }: IsActiveSwordProp): boolean {
-    return (
-      collider.entityType === ENTITY_TYPES.SWORD && collider.state?.current === SWORD_STATE.SLASHING
-    );
+  private isActiveSword({ collider, colliderState }: IsActiveSwordProp): boolean {
+    const resolvedState = colliderState ?? collider.state?.current;
+    return collider.entityType === ENTITY_TYPES.SWORD && resolvedState === SWORD_STATE.SLASHING;
   }
 
-  private isBulletClash({ affected, collider }: IsBulletClashProp): boolean {
+  private isBulletClash({ affected, collider, colliderState }: IsBulletClashProp): boolean {
+    const resolvedState = colliderState ?? collider.state?.current;
     return (
       collider.entityId !== affected.entityId &&
       collider.entityType === ENTITY_TYPES.GUN &&
-      collider.state?.current === GUN_STATE.IN_FLIGHT
+      resolvedState === GUN_STATE.IN_FLIGHT
     );
   }
 
-  private isPlayer({ collider }: IsPlayerProp): boolean {
-    return collider.entityType === ENTITY_TYPES.PLAYER;
+  private isPlayer({ collider, colliderState }: IsPlayerProp): boolean {
+    if (collider.entityType !== ENTITY_TYPES.PLAYER) return false;
+
+    const resolvedState = colliderState ?? collider.state?.current;
+    return resolvedState !== CHARACTER_STATE.DEAD && resolvedState !== CHARACTER_STATE.DEAD_NO_HEAD;
   }
 
   private isValidGun(entity: GlobalEntity): entity is ValidGunCollisionEntity {

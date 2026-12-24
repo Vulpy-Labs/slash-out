@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -220 2080 1060" width="2080" height="1060">
+<rect x="-40" y="-220" width="2080" height="1060" fill="#ffffff" />
+<rect x="0" y="-115" width="54" height="45" rx="12" ry="12" fill="#e9ecef" stroke="#1e1e1e" stroke-width="2" />
+<rect x="180" y="-115" width="54" height="45" rx="12" ry="12" fill="#ffec99" stroke="#1e1e1e" stroke-width="2" />
+<rect x="480" y="-115" width="54" height="45" rx="12" ry="12" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2" />
+<rect x="710" y="-115" width="54" height="45" rx="12" ry="12" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2" />
+<rect x="950" y="-115" width="54" height="45" rx="12" ry="12" fill="#eebefa" stroke="#1e1e1e" stroke-width="2" />
+<rect x="1190" y="-115" width="54" height="45" rx="12" ry="12" fill="#99e9f2" stroke="#1e1e1e" stroke-width="2" />
+<rect x="1340" y="-115" width="54" height="45" rx="12" ry="12" fill="#ffc9c9" stroke="#1e1e1e" stroke-width="2" />
+<ellipse cx="110" cy="145" rx="110" ry="45" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2" />
+<rect x="350" y="95" width="240" height="100" rx="12" ry="12" fill="#eebefa" stroke="#1e1e1e" stroke-width="2" />
+<rect x="670" y="95" width="260" height="100" rx="12" ry="12" fill="#eebefa" stroke="#1e1e1e" stroke-width="2" />
+<ellipse cx="1125" cy="145" rx="115" ry="45" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2" />
+<rect x="1330" y="95" width="270" height="100" rx="12" ry="12" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2" />
+<polygon points="1465,270 1625,355 1465,440 1305,355" fill="#eebefa" stroke="#1e1e1e" stroke-width="2" stroke-linejoin="round" />
+<polygon points="1465,520 1645,615 1465,710 1285,615" fill="#eebefa" stroke="#1e1e1e" stroke-width="2" stroke-linejoin="round" />
+<ellipse cx="1895" cy="615" rx="105" ry="45" fill="#e9ecef" stroke="#1e1e1e" stroke-width="2" />
+<rect x="900" y="565" width="270" height="100" rx="12" ry="12" fill="#eebefa" stroke="#1e1e1e" stroke-width="2" />
+<ellipse cx="670" cy="615" rx="130" ry="45" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2" />
+<rect x="530" y="380" width="280" height="100" rx="12" ry="12" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2" />
+<polygon points="275,520 440,615 275,710 110,615" fill="#eebefa" stroke="#1e1e1e" stroke-width="2" stroke-linejoin="round" />
+<rect x="0" y="310" width="280" height="110" rx="12" ry="12" fill="#eebefa" stroke="#1e1e1e" stroke-width="2" />
+<path d="M220,145 L346,145" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M334.3,150.7 L346,145 L334.3,139.3" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M590,145 L666,145" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M654.3,150.7 L666,145 L654.3,139.3" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M930,145 L1006,145" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M994.3,150.7 L1006,145 L994.3,139.3" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1240,145 L1326,145" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1314.3,150.7 L1326,145 L1314.3,139.3" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1465,195 L1465,266" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1459.3,254.3 L1465,266 L1470.7,254.3" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1305,355 L1125,355 L1125,194" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1130.7,205.7 L1125,194 L1119.3,205.7" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1465,440 L1465,516" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1459.3,504.3 L1465,516 L1470.7,504.3" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1645,615 L1786,615" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1774.3,620.7 L1786,615 L1774.3,609.3" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1285,615 L1174,615" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1185.7,609.3 L1174,615 L1185.7,620.7" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M900,615 L804,615" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M815.7,609.3 L804,615 L815.7,620.7" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M670,570 L670,484" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M675.7,495.7 L670,484 L664.3,495.7" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M540,615 L444,615" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M455.7,609.3 L444,615 L455.7,620.7" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M275,710 L275,770 L670,770 L670,664" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M675.7,675.7 L670,664 L664.3,675.7" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M275,520 L275,470 L140,470 L140,424" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M145.7,435.7 L140,424 L134.3,435.7" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M110,310 L110,194" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M115.7,205.7 L110,194 L104.3,205.7" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="0" y="-145.8" text-anchor="start" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="36" font-weight="600" fill="#1e1e1e">
+  <tspan x="0" dy="0">Legend</tspan>
+</text>
+<text x="68" y="-84.6" text-anchor="start" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="32" font-weight="600" fill="#1e1e1e">
+  <tspan x="68" dy="0">Core</tspan>
+</text>
+<text x="248" y="-84.6" text-anchor="start" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="32" font-weight="600" fill="#1e1e1e">
+  <tspan x="248" dy="0">Components</tspan>
+</text>
+<text x="548" y="-84.6" text-anchor="start" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="32" font-weight="600" fill="#1e1e1e">
+  <tspan x="548" dy="0">Entities</tspan>
+</text>
+<text x="778" y="-84.6" text-anchor="start" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="32" font-weight="600" fill="#1e1e1e">
+  <tspan x="778" dy="0">Systems</tspan>
+</text>
+<text x="1018" y="-84.6" text-anchor="start" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="32" font-weight="600" fill="#1e1e1e">
+  <tspan x="1018" dy="0">Handler</tspan>
+</text>
+<text x="1258" y="-84.6" text-anchor="start" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="32" font-weight="600" fill="#1e1e1e">
+  <tspan x="1258" dy="0">UI</tspan>
+</text>
+<text x="1408" y="-84.6" text-anchor="start" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="32" font-weight="600" fill="#1e1e1e">
+  <tspan x="1408" dy="0">Builders</tspan>
+</text>
+<text x="0" y="1.5999999999999979" text-anchor="start" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="28" font-weight="600" fill="#1e1e1e">
+  <tspan x="0" dy="0">Bullet Destruction Lifecycle (feat/115)</tspan>
+</text>
+<text x="110" y="138.7" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
+  <tspan x="110" dy="0">GUN_STATE</tspan>
+  <tspan x="110" dy="22.5">IDLE</tspan>
+</text>
+<text x="470" y="127.45" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
+  <tspan x="470" dy="0">GunStateHandler</tspan>
+  <tspan x="470" dy="22.5">Set FIRING +</tspan>
+  <tspan x="470" dy="22.5">attack ticker</tspan>
+</text>
+<text x="800" y="127.45" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
+  <tspan x="800" dy="0">GunWeaponSystemHandler</tspan>
+  <tspan x="800" dy="22.5">Position, orient &amp;</tspan>
+  <tspan x="800" dy="22.5">launch bullet</tspan>
+</text>
+<text x="1125" y="138.7" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
+  <tspan x="1125" dy="0">GUN_STATE</tspan>
+  <tspan x="1125" dy="22.5">IN_FLIGHT</tspan>
+</text>
+<text x="1465" y="127.45" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
+  <tspan x="1465" dy="0">CollisionSystem</tspan>
+  <tspan x="1465" dy="22.5">Snapshot pre-collision</tspan>
+  <tspan x="1465" dy="22.5">entity states</tspan>
+</text>
+<text x="1465" y="348.7" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
+  <tspan x="1465" dy="0">Active Sword</tspan>
+  <tspan x="1465" dy="22.5">collision?</tspan>
+</text>
+<text x="1465" y="608.7" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
+  <tspan x="1465" dy="0">Terrain / Bullet Clash /</tspan>
+  <tspan x="1465" dy="22.5">Living Player?</tspan>
+</text>
+<text x="1895" y="608.7" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
+  <tspan x="1895" dy="0">Ignore</tspan>
+  <tspan x="1895" dy="22.5">(Stay IN_FLIGHT)</tspan>
+</text>
+<text x="1035" y="597.45" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
+  <tspan x="1035" dy="0">GunCollisionHandler</tspan>
+  <tspan x="1035" dy="22.5">deactivateBullet()</tspan>
+  <tspan x="1035" dy="22.5">Zero velocity &amp; intent</tspan>
+</text>
+<text x="670" y="608.7" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
+  <tspan x="670" dy="0">GUN_STATE</tspan>
+  <tspan x="670" dy="22.5">DESTROYING</tspan>
+</text>
+<text x="670" y="412.45" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
+  <tspan x="670" dy="0">AnimationSystem</tspan>
+  <tspan x="670" dy="22.5">Play spr_bullet_destruction</tspan>
+  <tspan x="670" dy="22.5">(9 frames, repeat: false)</tspan>
+</text>
+<text x="275" y="597.45" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
+  <tspan x="275" dy="0">Destruction anim</tspan>
+  <tspan x="275" dy="22.5">finished or</tspan>
+  <tspan x="275" dy="22.5">fallback ticker = 0?</tspan>
+</text>
+<text x="140" y="336.2" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="18" font-weight="500" fill="#1e1e1e">
+  <tspan x="140" dy="0">GunStateHandler &amp;</tspan>
+  <tspan x="140" dy="22.5">GunWeaponSystemHandler</tspan>
+  <tspan x="140" dy="22.5">Set IDLE, hide &amp; park</tspan>
+  <tspan x="140" dy="22.5">(-9999, -9999)</tspan>
+</text>
+<text x="283" y="107.4" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="16" font-weight="500" fill="#1e1e1e">
+  <tspan x="283" dy="0">input.gun</tspan>
+  <tspan x="283" dy="20">(!spamming)</tspan>
+</text>
+<text x="1217" y="337.4" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="16" font-weight="500" fill="#1e1e1e">
+  <tspan x="1217" dy="0">Yes: deflectBullet()</tspan>
+</text>
+<text x="1489" y="482.4" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="16" font-weight="500" fill="#1e1e1e">
+  <tspan x="1489" dy="0">No</tspan>
+</text>
+<text x="1715.5" y="575.4" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="16" font-weight="500" fill="#1e1e1e">
+  <tspan x="1715.5" dy="0">No</tspan>
+  <tspan x="1715.5" dy="20">(Dead / Grazing)</tspan>
+</text>
+<text x="1229.5" y="601.4" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="16" font-weight="500" fill="#1e1e1e">
+  <tspan x="1229.5" dy="0">Yes</tspan>
+</text>
+<text x="475.00000000000006" y="794.4" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="16" font-weight="500" fill="#1e1e1e">
+  <tspan x="475.00000000000006" dy="0">No (Keep playing)</tspan>
+</text>
+<text x="162" y="502.4" text-anchor="middle" font-family="Virgil, Comic Sans MS, Segoe Print, Bradley Hand, Chalkboard SE, cursive, sans-serif" font-size="16" font-weight="500" fill="#1e1e1e">
+  <tspan x="162" dy="0">Yes</tspan>
+</text>
+</svg>

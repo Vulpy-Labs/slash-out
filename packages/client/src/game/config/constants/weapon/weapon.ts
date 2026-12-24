@@ -39,4 +39,9 @@ export const BULLET = {
     },
     DURATION_TICKS: 60,
   },
+  DESTRUCTION: {
+    FRAME_COUNT: 9,
+    FRAME_RATE: 18,
+    DURATION_TICKS: 30,
+  },
 } as const;

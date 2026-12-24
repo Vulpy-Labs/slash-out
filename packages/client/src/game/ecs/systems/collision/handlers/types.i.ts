@@ -4,6 +4,7 @@ import { GlobalEntityMap } from '@/scenes/game';
 type CollisionHandleProp = {
   affected: GlobalEntity;
   collider: GlobalEntity;
+  colliderState?: string;
   entities: GlobalEntityMap;
 };
 
