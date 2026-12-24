@@ -1,5 +1,10 @@
 import { ENTITY_TYPES, EntityTypes } from '@/config/constants';
-import { ICollisionSystemHandler, PlayerCollisionHandler, SwordCollisionHandler } from './handlers';
+import {
+  GunCollisionHandler,
+  ICollisionSystemHandler,
+  PlayerCollisionHandler,
+  SwordCollisionHandler,
+} from './handlers';
 import { CollisionSystemCreateProp } from './types.p';
 
 class CollisionSystem {
@@ -9,6 +14,7 @@ class CollisionSystem {
     this.handlers = new Map<EntityTypes, ICollisionSystemHandler>([
       [ENTITY_TYPES.PLAYER, new PlayerCollisionHandler()],
       [ENTITY_TYPES.SWORD, new SwordCollisionHandler()],
+      [ENTITY_TYPES.GUN, new GunCollisionHandler()],
     ]);
   }
 
@@ -24,13 +30,35 @@ class CollisionSystem {
 
   createMatterListeners({ scene, entities }: CollisionSystemCreateProp): void {
     const handleCollision = (event: {
-      pairs: Array<{ bodyA: MatterJS.BodyType; bodyB: MatterJS.BodyType }>;
+      pairs: Array<{
+        bodyA: MatterJS.BodyType;
+        bodyB: MatterJS.BodyType;
+        collision?: { normal?: { x: number; y: number } };
+      }>;
     }) => {
       event.pairs.forEach(pair => {
         const { bodyA, bodyB } = pair;
 
         const entityA = bodyA.label ? entities.get(bodyA.label) : undefined;
         const entityB = bodyB.label ? entities.get(bodyB.label) : undefined;
+
+        if (!entityA && !entityB) return;
+
+        if (entityA && !entityB) {
+          this.handlers.get(entityA.entityType)?.handleEnvironmentCollision?.({
+            affected: entityA,
+            normal: pair.collision?.normal,
+          });
+          return;
+        }
+
+        if (entityB && !entityA) {
+          this.handlers.get(entityB.entityType)?.handleEnvironmentCollision?.({
+            affected: entityB,
+            normal: pair.collision?.normal,
+          });
+          return;
+        }
 
         if (!entityA || !entityB) return;
 
@@ -49,7 +77,6 @@ class CollisionSystem {
     };
 
     scene.matter.world.on('collisionstart', handleCollision);
-    scene.matter.world.on('collisionactive', handleCollision);
   }
 }
 

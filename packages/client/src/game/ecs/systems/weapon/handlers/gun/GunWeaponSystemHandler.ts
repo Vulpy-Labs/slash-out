@@ -8,12 +8,14 @@ class GunWeaponSystemHandler implements IWeaponSystemHandler {
     offsetX: number;
     offsetY: number;
     angle: number;
+    flipX: boolean;
     moveX: 0 | 1 | -1;
     moveY: 0 | 1 | -1;
   } = {
     offsetX: 0,
     offsetY: 0,
     angle: 0,
+    flipX: false,
     moveX: 0,
     moveY: 0,
   };
@@ -53,10 +55,14 @@ class GunWeaponSystemHandler implements IWeaponSystemHandler {
       owner.sprite.x + this.transformTarget.offsetX,
       owner.sprite.y + this.transformTarget.offsetY
     );
-    sprite.setFlipX(isFlipped);
+    sprite.setFlipX(this.transformTarget.flipX);
     sprite.setAngle(this.transformTarget.angle);
     sprite.setVisible(true);
     sprite.setDepth(DEPTH.ENTITIES + 1);
+
+    if (entity.animation) {
+      entity.animation.flipX = this.transformTarget.flipX;
+    }
 
     if (entity.movement) {
       entity.movement.intent.moveX = this.transformTarget.moveX;
@@ -81,7 +87,8 @@ class GunWeaponSystemHandler implements IWeaponSystemHandler {
     if (isUp) {
       this.transformTarget.offsetX = 0;
       this.transformTarget.offsetY = -BULLET.CONFIG.OFFSET;
-      this.transformTarget.angle = isFlipped ? 90 : -90;
+      this.transformTarget.angle = -90;
+      this.transformTarget.flipX = false;
       this.transformTarget.moveX = 0;
       this.transformTarget.moveY = -1;
       return;
@@ -90,7 +97,8 @@ class GunWeaponSystemHandler implements IWeaponSystemHandler {
     if (isDown) {
       this.transformTarget.offsetX = 0;
       this.transformTarget.offsetY = BULLET.CONFIG.OFFSET;
-      this.transformTarget.angle = isFlipped ? -90 : 90;
+      this.transformTarget.angle = 90;
+      this.transformTarget.flipX = false;
       this.transformTarget.moveX = 0;
       this.transformTarget.moveY = 1;
       return;
@@ -100,6 +108,7 @@ class GunWeaponSystemHandler implements IWeaponSystemHandler {
       this.transformTarget.offsetX = -BULLET.CONFIG.OFFSET;
       this.transformTarget.offsetY = 0;
       this.transformTarget.angle = 0;
+      this.transformTarget.flipX = true;
       this.transformTarget.moveX = -1;
       this.transformTarget.moveY = 0;
       return;
@@ -108,6 +117,7 @@ class GunWeaponSystemHandler implements IWeaponSystemHandler {
     this.transformTarget.offsetX = BULLET.CONFIG.OFFSET;
     this.transformTarget.offsetY = 0;
     this.transformTarget.angle = 0;
+    this.transformTarget.flipX = false;
     this.transformTarget.moveX = 1;
     this.transformTarget.moveY = 0;
   }
