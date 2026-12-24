@@ -10,10 +10,16 @@ on:
         description: Pull request number to summarize
         required: true
 
+concurrency:
+  group: pr-summary-${{ github.event_name == 'workflow_dispatch' && inputs.pull_number || github.event.pull_request.number }}
+  cancel-in-progress: false
+  queue: max
+
 env:
   PR_NUMBER: ${{ github.event_name == 'workflow_dispatch' && inputs.pull_number || github.event.pull_request.number }}
   AI_SUMMARY_START: '<!-- AI-SUMMARY-START -->'
   AI_SUMMARY_END: '<!-- AI-SUMMARY-END -->'
+  AI_SUMMARY_PLACEHOLDER: '[Summary Placeholder: _"beep beep boop boop"_]'
   SKIPPABLE_EXTENSIONS: '[".excalidraw"]'
 
 jobs:
@@ -25,7 +31,6 @@ jobs:
       pull-requests: read
 
     outputs:
-      PR_DATA: ${{ steps.fetch-pr.outputs.result }}
       PR_FILES: ${{ steps.should-summarize.outputs.files }}
       SHOULD_SUMMARIZE: ${{ steps.should-summarize.outputs.result }}
 
@@ -66,10 +71,22 @@ jobs:
 
             try {
               const { body = "" } = JSON.parse(process.env.PR_DATA);
-              const hasSentinels = body.includes(process.env.AI_SUMMARY_START) && body.includes(process.env.AI_SUMMARY_END);
+              const startMarker = process.env.AI_SUMMARY_START;
+              const endMarker = process.env.AI_SUMMARY_END;
+              const startIdx = body.indexOf(startMarker);
+              const endIdx = body.indexOf(endMarker, startIdx + startMarker.length);
 
-              if (!hasSentinels) {
+              if (startIdx === -1 || endIdx === -1) {
                 console.log('Summary sentinels not found. Skipping.');
+                return false;
+              }
+
+              const existingSummary = body.slice(startIdx + startMarker.length, endIdx).trim();
+              const placeholder = process.env.AI_SUMMARY_PLACEHOLDER;
+              const hasExistingSummary = existingSummary.length > 0 && existingSummary !== placeholder;
+
+              if (context.eventName !== 'workflow_dispatch' && hasExistingSummary) {
+                console.log('PR already has a summary between sentinels. Skipping.');
                 return false;
               }
 
@@ -169,75 +186,101 @@ jobs:
 
             const userPrompt = `Here is the PR Diff to analyze:\n${diffContent}\n${skippedNote}`;
 
-            // Using the "gemini-flash-latest" alias so this always points to the
-            // current stable Flash model, avoiding manual updates every time
-            // Google deprecates a dated model version.
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${apiKey}`;
-
-            const maxAttempts = 3;
+            // Use rolling "-latest" aliases so the workflow tracks the newest
+            // Flash-tier releases without manual version bumps, falling back to
+            // Flash-Lite if the primary model is overloaded (429 / 5xx).
+            const models = ['gemini-flash-latest', 'gemini-flash-lite-latest'];
+            const maxAttemptsPerModel = 3;
+            const baseDelayMs = 2000;
             const timeoutMs = 30000;
-            let response;
-
-            for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-              const controller = new AbortController();
-              const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
-
-              let networkError = null;
-              try {
-                response = await fetch(url, {
-                  method: 'POST',
-                  headers: {
-                    'Content-Type': 'application/json'
-                  },
-                  body: JSON.stringify({
-                    system_instruction: {
-                      parts: [{ text: systemPrompt }]
-                    },
-                    contents: [
-                      {
-                        parts: [{ text: userPrompt }]
-                      }
-                    ],
-                    generationConfig: {
-                      maxOutputTokens: 4096,
-                      temperature: 0.2
-                    }
-                  }),
-                  signal: controller.signal
-                });
-              } catch (err) {
-                networkError = err;
-              } finally {
-                clearTimeout(timeoutId);
+            const requestBody = JSON.stringify({
+              system_instruction: {
+                parts: [{ text: systemPrompt }]
+              },
+              contents: [
+                {
+                  parts: [{ text: userPrompt }]
+                }
+              ],
+              generationConfig: {
+                maxOutputTokens: 4096,
+                temperature: 0.2
               }
+            });
 
-              if (networkError) {
-                if (attempt < maxAttempts) {
-                  const delay = 1000 * Math.pow(2, attempt - 1);
+            let responseBody = null;
+            let lastError = null;
+
+            for (const model of models) {
+              const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+
+              for (let attempt = 1; attempt <= maxAttemptsPerModel; attempt++) {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+
+                let networkError = null;
+                let res = null;
+                let bodyText = '';
+                try {
+                  res = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                      'Content-Type': 'application/json'
+                    },
+                    body: requestBody,
+                    signal: controller.signal
+                  });
+                  bodyText = await res.text();
+                } catch (err) {
+                  networkError = err;
+                } finally {
+                  clearTimeout(timeoutId);
+                }
+
+                if (networkError) {
+                  lastError = networkError;
+                  console.warn(`[${model}] Attempt ${attempt}/${maxAttemptsPerModel} network error: ${networkError.message}`);
+                  if (attempt < maxAttemptsPerModel) {
+                    const delay = baseDelayMs * Math.pow(2, attempt - 1) + Math.floor(Math.random() * 1000);
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    continue;
+                  }
+                  break;
+                }
+
+                if (res.ok) {
+                  responseBody = bodyText;
+                  break;
+                }
+
+                const apiError = new Error(`Gemini API error (${res.status}) on ${model}: ${bodyText}`);
+                lastError = apiError;
+
+                const isRetryable = res.status === 429 || (res.status >= 500 && res.status < 600);
+                console.warn(`[${model}] Attempt ${attempt}/${maxAttemptsPerModel} failed with status ${res.status}.`);
+
+                if (!isRetryable) {
+                  throw apiError;
+                }
+
+                if (attempt < maxAttemptsPerModel) {
+                  const delay = baseDelayMs * Math.pow(2, attempt - 1) + Math.floor(Math.random() * 1000);
                   await new Promise(resolve => setTimeout(resolve, delay));
                   continue;
                 }
-                throw networkError;
               }
 
-              if (response.ok) {
+              if (responseBody !== null) {
                 break;
               }
-
-              const errText = await response.text();
-              const apiError = new Error(`Gemini API error (${response.status}): ${errText}`);
-
-              const isRetryable = response.status === 429 || (response.status >= 500 && response.status < 600);
-              if (isRetryable && attempt < maxAttempts) {
-                const delay = 1000 * Math.pow(2, attempt - 1);
-                await new Promise(resolve => setTimeout(resolve, delay));
-                continue;
-              }
-
-              throw apiError;
+              console.warn(`[${model}] Exhausted retries, trying next fallback model if available.`);
             }
 
-            const data = await response.json();
+            if (responseBody === null) {
+              throw lastError || new Error('All Gemini models failed.');
+            }
+
+            const data = JSON.parse(responseBody);
             const candidate = data.candidates?.find(c => c?.finishReason === 'STOP');
 
             let summaryText = '';
@@ -256,29 +299,54 @@ jobs:
 
       - name: Update PR Description
         env:
-          PR_DATA: ${{ needs.check-if-needs-summary.outputs.PR_DATA }}
           NEW_SUMMARY: ${{ steps.inference-summary.outputs.response }}
         uses: actions/github-script@v8
         with:
           script: |
             try {
-              const { body = "" } = JSON.parse(process.env.PR_DATA);
+              const pullNumber = Number(process.env.PR_NUMBER);
+              const { data } = await github.rest.pulls.get({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                pull_number: pullNumber,
+              });
+
+              const body = data.body ?? '';
+              const startMarker = process.env.AI_SUMMARY_START;
+              const endMarker = process.env.AI_SUMMARY_END;
+              const startIdx = body.indexOf(startMarker);
+              const endIdx = body.indexOf(endMarker, startIdx + startMarker.length);
+
+              if (startIdx === -1 || endIdx === -1) {
+                console.log('Summary sentinels not found on latest PR body. Skipping update.');
+                return;
+              }
+
+              const existingSummary = body.slice(startIdx + startMarker.length, endIdx).trim();
+              const placeholder = process.env.AI_SUMMARY_PLACEHOLDER;
+              const hasExistingSummary = existingSummary.length > 0 && existingSummary !== placeholder;
+
+              if (context.eventName !== 'workflow_dispatch' && hasExistingSummary) {
+                console.log('PR already has a summary between sentinels on latest PR body. Skipping update.');
+                return;
+              }
+
               const summary = process.env.NEW_SUMMARY
-                .replaceAll(process.env.AI_SUMMARY_START, '')
-                .replaceAll(process.env.AI_SUMMARY_END, '');
+                .replaceAll(startMarker, '')
+                .replaceAll(endMarker, '');
 
               const newBody = body.replace(
-                new RegExp(`${process.env.AI_SUMMARY_START}[\\s\\S]*?${process.env.AI_SUMMARY_END}`),
-                () => `${process.env.AI_SUMMARY_START}\n${summary}\n${process.env.AI_SUMMARY_END}`
+                new RegExp(`${startMarker}[\\s\\S]*?${endMarker}`),
+                () => `${startMarker}\n${summary}\n${endMarker}`
               );
 
               await github.rest.pulls.update({
                 owner: context.repo.owner,
                 repo: context.repo.repo,
-                pull_number: Number(process.env.PR_NUMBER),
+                pull_number: pullNumber,
                 body: newBody
               });
 
             } catch (error) {
               throw new Error(`Error updating description: ${error.message}`);
-            };
+            }
